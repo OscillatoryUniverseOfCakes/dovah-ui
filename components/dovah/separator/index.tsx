@@ -42,13 +42,19 @@ function KnotPaths() {
   );
 }
 
-/** Two parallel hairline strands that feed into the knot (38% / 63% of the row height, like the original). */
+/**
+ * Strands — two parallel hairlines drawn as a stretchable SVG (viewBox 200x100,
+ * preserveAspectRatio="none"), so their length follows the row while the
+ * geometry (y, thickness in row-height units) exactly matches the knot entry.
+ * Knots render AFTER strands in the flex row, so the last few pixels of each
+ * strand tuck under the knot svg (margin -6px) — a seamless joint.
+ */
 function Strands() {
   return (
-    <span className="dov-separator__strands" aria-hidden>
-      <span className="dov-separator__line" />
-      <span className="dov-separator__line" />
-    </span>
+    <svg className="dov-separator__strands" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden>
+      <rect x="0" y="35" width="200" height="9.1" fill="var(--dov-line-strong)" />
+      <rect x="0" y="58" width="200" height="9.1" fill="var(--dov-line-strong)" />
+    </svg>
   );
 }
 
