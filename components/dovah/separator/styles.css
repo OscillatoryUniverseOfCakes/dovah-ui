@@ -2,11 +2,12 @@
 .dov-shell .dov-separator {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
   width: 100%;
 }
 
-/* two parallel strands entering the knot (38% / 63% of row height, like the original) */
+/* two parallel strands entering the knot (38.333% / 61.333% of row height,
+   matching the knot's entry tails exactly — pixel-perfect flush joint) */
 .dov-shell .dov-separator__strands {
   flex: 1 1 0;
   display: block;
@@ -15,12 +16,15 @@
   overflow: visible;
 }
 
-/* strands tuck UNDER the knot svg (14px overlap = full knot entry) so the joint is continuous */
+/* 1px invisible tuck under the knot: at exact gap 0 the two antialiased edges
+   (strand edge + tail edge) sum to <100% coverage and render a dark hairline
+   seam. The knot is opaque and sits above in the DOM, so this 1px is fully
+   hidden under the tail — no visible overlap, but the seam disappears. */
 .dov-shell .dov-separator__strands:first-of-type {
-  margin-right: -24px;
+  margin-right: -1px;
 }
 .dov-shell .dov-separator__strands:last-of-type {
-  margin-left: -24px;
+  margin-left: -1px;
 }
 
 /* Journal-Basic knot: potrace-vectorised from the game resource (incl. strand entry) */
