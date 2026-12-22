@@ -17,9 +17,9 @@ export interface DovahSeparatorProps extends HTMLAttributes<HTMLDivElement> {
  */
 function KnotSide({ flip }: { flip?: boolean }) {
   return (
-    <svg className="dov-separator__knot" viewBox="0 0 232 149" aria-hidden>
+    <svg className="dov-separator__knot" viewBox="0 0 913 600" aria-hidden>
       {flip ? (
-        <g transform="translate(158 0) scale(-1 1)">
+        <g transform="translate(913 0) scale(-1 1)">
           <KnotPaths />
         </g>
       ) : (

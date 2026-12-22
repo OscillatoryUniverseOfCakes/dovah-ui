@@ -150,7 +150,7 @@ export const EXAMPLES: Record<string, CompExample> = {
         <div style={{ display: "flex", gap: 18, height: 90 }}>
           <DovahSeparator vertical />
           <span style={{ fontSize: 13, color: "var(--dov-ink-dim)" }}>A vertical rule between columns.</span>
-          <DovahSeparator vertical glyph="ᛝ" />
+          <DovahSeparator vertical />
         </div>
       </div>
     ),
