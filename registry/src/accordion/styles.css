@@ -1,0 +1,57 @@
+/* ---------- DovahAccordion ---------- */
+.dov-shell .dov-acc__item {
+  border-bottom: 1px solid var(--dov-line-soft);
+}
+.dov-shell .dov-acc__item:first-child {
+  border-top: 1px solid var(--dov-line-soft);
+}
+
+.dov-shell .dov-acc__header {
+  margin: 0;
+}
+
+.dov-shell .dov-acc__trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dov-ink-dim);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: color 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-acc__trigger:hover {
+  color: var(--dov-accent);
+}
+
+.dov-shell .dov-acc__trigger[data-state="open"] {
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-acc__chevron {
+  font-size: 10px;
+  color: var(--dov-accent);
+  transition: transform 180ms var(--dov-ease);
+}
+.dov-shell .dov-acc__trigger[data-state="open"] .dov-acc__chevron {
+  transform: rotate(90deg);
+}
+
+.dov-shell .dov-acc__content-wrap {
+  overflow: hidden;
+}
+.dov-shell .dov-acc__content-wrap[data-state="open"] {
+  animation: dov-rise 220ms var(--dov-ease);
+}
+
+.dov-shell .dov-acc__content {
+  padding: 2px 8px 14px;
+  font-size: 13.5px;
+  color: var(--dov-ink-dim);
+}

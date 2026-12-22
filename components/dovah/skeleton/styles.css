@@ -1,0 +1,38 @@
+/* ---------- DovahSkeleton ---------- */
+.dov-shell .dov-skeleton {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.035), transparent),
+    var(--dov-panel-2);
+  border: 1px solid var(--dov-line);
+  border-radius: 3px;
+}
+
+.dov-shell .dov-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: dov-shimmer 2.2s linear infinite;
+}
+
+.dov-shell .dov-skeleton--line {
+  height: 13px;
+}
+.dov-shell .dov-skeleton--text {
+  height: 11px;
+  width: 40%;
+}
+.dov-shell .dov-skeleton--panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 42%),
+    var(--dov-panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}

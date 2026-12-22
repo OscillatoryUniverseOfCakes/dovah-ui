@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-settings-row",
+  "type": "registry:ui",
+  "description": "One settings row: label, control, value, hint.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/settings-row/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type HTMLAttributes, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahSettingsRowProps extends HTMLAttributes<HTMLDivElement> {\n  label: string;\n  /** Glyph shown before the label. */\n  mark?: string;\n  /** Small hint under the row. */\n  hint?: string;\n  /** Right-side control (switch, select, input…). */\n  control?: ReactNode;\n  /** Short value displayed on the right before the control. */\n  value?: ReactNode;\n}\n\n/**\n * One settings row — label, optional value, control — the SkyUI alphabet.\n *\n *   <DovahSettingsRow\n *     label=\"Font Size\"\n *     value=\"Large\"\n *     control={<DovahSelect … />}\n *     hint=\"Affects journal and dialog text\"\n *   />\n */\nexport function DovahSettingsRow({\n  className,\n  label,\n  mark,\n  hint,\n  control,\n  value,\n  ...props\n}: DovahSettingsRowProps) {\n  return (\n    <div className={cn(\"dov-srow\", className)} {...props}>\n      <div className=\"dov-srow__main\">\n        <span className=\"dov-srow__label dov-caps\">\n          {mark ? <span className=\"dov-srow__mark dov-rune\" aria-hidden>{mark}</span> : null}\n          {label}\n        </span>\n        {hint ? <span className=\"dov-srow__hint\">{hint}</span> : null}\n      </div>\n      <div className=\"dov-srow__side\">\n        {value !== undefined ? <span className=\"dov-srow__value dov-rune\">{value}</span> : null}\n        {control ? <span className=\"dov-srow__control\">{control}</span> : null}\n      </div>\n    </div>\n  );\n}\n\nexport function DovahSettingsSectionTitle({ children, className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div className={cn(\"dov-srow__section dov-caps\", className)} {...props}>\n      <span className=\"dov-srow__section-mark\" aria-hidden>▸</span>\n      {children}\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/settings-row/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahSettingsRow ---------- */\n.dov-shell .dov-srow {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 16px;\n  padding: 10px 12px;\n  border-radius: 2px;\n  border: 1px solid transparent;\n  transition:\n    background-color 140ms var(--dov-ease),\n    border-color 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-srow:hover {\n  background: var(--dov-accent-soft);\n  border-color: var(--dov-line);\n}\n\n.dov-shell .dov-srow__main {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.dov-shell .dov-srow__label {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 12px;\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-srow__mark {\n  font-size: 11px;\n  color: var(--dov-accent);\n}\n\n.dov-shell .dov-srow__hint {\n  font-size: 11.5px;\n  font-style: italic;\n  color: var(--dov-ink-faint);\n}\n\n.dov-shell .dov-srow__side {\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  flex: none;\n}\n\n.dov-shell .dov-srow__value {\n  font-size: 12px;\n  letter-spacing: 0.05em;\n  color: var(--dov-ink-dim);\n  white-space: nowrap;\n}\n\n.dov-shell .dov-srow__control {\n  display: inline-flex;\n  align-items: center;\n}\n\n.dov-shell .dov-srow__section {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 16px 12px 8px;\n  font-size: 11px;\n  letter-spacing: 0.22em;\n  color: var(--dov-ink-faint);\n  border-bottom: 1px solid var(--dov-line-soft);\n}\n\n.dov-shell .dov-srow__section-mark {\n  color: var(--dov-accent);\n  font-size: 9px;\n}"
+    }
+  ]
+}

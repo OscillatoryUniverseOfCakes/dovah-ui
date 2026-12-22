@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-tabs",
+  "type": "registry:ui",
+  "description": "Stone tab bar with engraved active state.",
+  "dependencies": [
+    "@radix-ui/react-tabs"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/tabs/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as TabsPrimitive from \"@radix-ui/react-tabs\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahTabs = TabsPrimitive.Root;\n\nexport const DovahTabsList = forwardRef<\n  ElementRef<typeof TabsPrimitive.List>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.List>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.List ref={ref} className={cn(\"dov-tabs\", className)} {...props} />\n));\nDovahTabsList.displayName = \"DovahTabsList\";\n\nexport const DovahTabsTrigger = forwardRef<\n  ElementRef<typeof TabsPrimitive.Trigger>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Trigger ref={ref} className={cn(\"dov-tabs__tab dov-caps dov-engrave\", className)} {...props} />\n));\nDovahTabsTrigger.displayName = \"DovahTabsTrigger\";\n\nexport const DovahTabsContent = forwardRef<\n  ElementRef<typeof TabsPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof TabsPrimitive.Content>\n>(({ className, ...props }, ref) => (\n  <TabsPrimitive.Content ref={ref} className={cn(\"dov-tabs__panel\", className)} {...props} />\n));\nDovahTabsContent.displayName = \"DovahTabsContent\";\n\n/**\n * Stone tab bar — the pause-menu Quests/Stats/System bar.\n *\n *   <DovahTabs defaultValue=\"quests\">\n *     <DovahTabsList>\n *       <DovahTabsTrigger value=\"quests\">Quests</DovahTabsTrigger>\n *       <DovahTabsTrigger value=\"stats\">General Stats</DovahTabsTrigger>\n *     </DovahTabsList>\n *     <DovahTabsContent value=\"quests\">…</DovahTabsContent>\n *   </DovahTabs>\n */\nexport function DovahTabsPanel({\n  value,\n  children,\n  className,\n}: {\n  value: string;\n  children: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <TabsPrimitive.Content value={value} className={cn(\"dov-tabs__panel\", className)}>\n      {children}\n    </TabsPrimitive.Content>\n  );\n}"
+    },
+    {
+      "path": "dovah/tabs/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahTabs ---------- */\n.dov-shell .dov-tabs {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 3px;\n  background: var(--dov-panel-2);\n  border: 1px solid var(--dov-line);\n  border-radius: 3px;\n  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);\n}\n\n.dov-shell .dov-tabs__tab {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  height: 30px;\n  padding: 0 16px;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--dov-ink-dim);\n  background: transparent;\n  border: 1px solid transparent;\n  border-radius: 2px;\n  cursor: pointer;\n  user-select: none;\n  transition:\n    color 140ms var(--dov-ease),\n    background-color 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-tabs__tab:hover {\n  color: var(--dov-ink);\n  background: rgba(255, 255, 255, 0.03);\n}\n\n.dov-shell .dov-tabs__tab[data-state=\"active\"] {\n  color: var(--dov-accent);\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 60%),\n    var(--dov-panel-2);\n  border-color: var(--dov-line);\n  text-shadow: 0 0 12px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-tabs__tab[data-state=\"active\"]::after {\n  content: \"\";\n  position: absolute;\n  left: 8px;\n  right: 8px;\n  bottom: -1px;\n  height: 2px;\n  background: linear-gradient(90deg, transparent, var(--dov-accent), transparent);\n  opacity: 0.85;\n}\n\n.dov-shell .dov-tabs__tab:focus-visible {\n  outline-offset: -2px;\n}\n\n.dov-shell .dov-tabs__panel {\n  margin-top: 14px;\n  animation: dov-fade 200ms var(--dov-ease);\n}\n\n/* paneled tabs — pause menu look */\n.dov-shell .dov-tabs--paneled {\n  width: 100%;\n  justify-content: stretch;\n  background: transparent;\n  border: none;\n  box-shadow: none;\n  border-bottom: 1px solid var(--dov-line);\n  border-radius: 0;\n  padding: 0;\n}\n.dov-shell .dov-tabs--paneled .dov-tabs__tab {\n  flex: 1;\n  height: 36px;\n  border-radius: 0;\n  border: none;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n}\n.dov-shell .dov-tabs--paneled .dov-tabs__tab[data-state=\"active\"] {\n  background: linear-gradient(180deg, var(--dov-accent-soft), transparent 70%);\n  border-bottom-color: var(--dov-accent);\n}\n.dov-shell .dov-tabs--paneled .dov-tabs__tab[data-state=\"active\"]::after {\n  display: none;\n}"
+    }
+  ]
+}

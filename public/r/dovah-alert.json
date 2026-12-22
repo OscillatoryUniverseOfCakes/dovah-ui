@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-alert",
+  "type": "registry:ui",
+  "description": "Banners — warning scrolls, errors and quest notices.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/alert/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype DovahAlertTone = \"gold\" | \"danger\" | \"magicka\" | \"stamina\" | \"steel\";\n\nexport interface DovahAlertProps extends HTMLAttributes<HTMLDivElement> {\n  tone?: DovahAlertTone;\n  /** Left glyph mark. Defaults per tone: ✦ ! ☄ ❋ ▸ */\n  mark?: string;\n  title?: string;\n}\n\n/**\n * Banner — a warning scroll pinned to the world.\n *\n *   <DovahAlert tone=\"danger\" title=\"Trap Sprung\">\n *     A dweamer gear caught you. You lost 24 Health.\n *   </DovahAlert>\n */\nexport function DovahAlert({ className, tone = \"gold\", mark, title, children, ...props }: DovahAlertProps) {\n  const glyph = mark ?? { gold: \"✦\", danger: \"!\", magicka: \"☄\", stamina: \"❋\", steel: \"▸\" }[tone];\n  return (\n    <div className={cn(\"dov-alert\", `dov-alert--${tone}`, className)} role=\"alert\" {...props}>\n      <span className=\"dov-alert__mark dov-rune\" aria-hidden>\n        {glyph}\n      </span>\n      <div className=\"dov-alert__body\">\n        {title ? <div className=\"dov-alert__title dov-caps\">{title}</div> : null}\n        <div className=\"dov-alert__text\">{children}</div>\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/alert/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahAlert ---------- */\n.dov-shell .dov-alert {\n  display: flex;\n  gap: 12px;\n  align-items: flex-start;\n  padding: 12px 14px;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 55%),\n    var(--dov-panel);\n  border: 1px solid var(--dov-line);\n  border-left: 3px solid var(--dov-accent);\n  border-radius: var(--dov-radius);\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.04),\n    0 8px 20px rgba(0, 0, 0, 0.35);\n}\n\n.dov-shell .dov-alert__mark {\n  font-size: 16px;\n  line-height: 1.3;\n  color: var(--dov-accent);\n  text-shadow: 0 0 12px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-alert__body {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.dov-shell .dov-alert__title {\n  font-size: 12px;\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-alert__text {\n  font-size: 13px;\n  color: var(--dov-ink-dim);\n}\n\n.dov-shell .dov-alert--danger {\n  border-left-color: var(--dov-health);\n}\n.dov-shell .dov-alert--danger .dov-alert__mark {\n  color: var(--dov-health);\n  text-shadow: 0 0 12px rgba(176, 58, 54, 0.5);\n}\n\n.dov-shell .dov-alert--magicka {\n  border-left-color: var(--dov-magicka);\n}\n.dov-shell .dov-alert--magicka .dov-alert__mark {\n  color: var(--dov-magicka);\n  text-shadow: 0 0 12px rgba(53, 102, 196, 0.5);\n}\n\n.dov-shell .dov-alert--stamina {\n  border-left-color: var(--dov-stamina);\n}\n.dov-shell .dov-alert--stamina .dov-alert__mark {\n  color: var(--dov-stamina);\n  text-shadow: 0 0 12px rgba(63, 148, 72, 0.5);\n}\n\n.dov-shell .dov-alert--steel {\n  border-left-color: var(--dov-line-strong);\n}\n.dov-shell .dov-alert--steel .dov-alert__mark {\n  color: var(--dov-ink-dim);\n}"
+    }
+  ]
+}

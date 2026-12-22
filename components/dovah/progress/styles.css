@@ -1,0 +1,84 @@
+/* ---------- DovahProgress ---------- */
+.dov-shell .dov-progress {
+  position: relative;
+  height: 12px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.015),
+      rgba(255, 255, 255, 0.015) 6px,
+      rgba(0, 0, 0, 0.15) 6px,
+      rgba(0, 0, 0, 0.15) 12px
+    ),
+    rgba(0, 0, 0, 0.38);
+  border: 1px solid var(--dov-line);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.dov-shell .dov-progress__fill {
+  position: absolute;
+  inset: 1px auto 1px 1px;
+  overflow: hidden;
+  background: var(--dov-line-strong);
+  border-radius: 1px;
+  transition: width 480ms var(--dov-ease);
+}
+
+.dov-shell .dov-progress__fill--indeterminate {
+  width: 40% !important;
+  animation: dov-indeterminate 1.4s var(--dov-ease) infinite;
+}
+
+@keyframes dov-indeterminate {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.dov-shell .dov-progress--health .dov-progress__fill {
+  background: linear-gradient(180deg, #d06a62, var(--dov-health) 55%, #7e2523);
+}
+.dov-shell .dov-progress--magicka .dov-progress__fill {
+  background: linear-gradient(180deg, #7195dd, var(--dov-magicka) 55%, #223e7c);
+}
+.dov-shell .dov-progress--stamina .dov-progress__fill {
+  background: linear-gradient(180deg, #6db576, var(--dov-stamina) 55%, #2a5d31);
+}
+.dov-shell .dov-progress--gold .dov-progress__fill {
+  background: linear-gradient(180deg, #f2f2f2, #cfcfcf 55%, #757575);
+}
+
+/* moving light sheen over the fill */
+.dov-shell .dov-progress__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 45%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 80%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: dov-sheen 3.2s var(--dov-ease) infinite;
+}
+
+.dov-shell .dov-progress__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--dov-font-mono), monospace;
+  font-size: 10px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}

@@ -1,0 +1,48 @@
+/* ---------- DovahInput ---------- */
+.dov-shell .dov-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font-family: var(--dov-font-serif), Georgia, serif;
+  font-size: 14px;
+  color: var(--dov-ink);
+  background: var(--dov-panel-2);
+  border: 1px solid var(--dov-line);
+  border-radius: var(--dov-radius);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 160ms var(--dov-ease),
+    box-shadow 160ms var(--dov-ease);
+}
+
+.dov-shell .dov-input::placeholder {
+  color: var(--dov-ink-faint);
+  font-style: italic;
+}
+
+.dov-shell .dov-input:hover {
+  border-color: var(--dov-line-strong);
+}
+
+.dov-shell .dov-input:focus {
+  outline: none;
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--dov-accent-soft),
+    0 0 12px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dov-shell .dov-input--mono {
+  font-family: var(--dov-font-mono), monospace;
+  letter-spacing: 0.05em;
+}
+
+.dov-shell .dov-input--mono::placeholder {
+  font-style: normal;
+}

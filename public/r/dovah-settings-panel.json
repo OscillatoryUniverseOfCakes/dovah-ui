@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-settings-panel",
+  "type": "registry:ui",
+  "description": "SkyUI-style settings: sidebar, sections, rows, value chips.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base",
+    "dovah-settings-row"
+  ],
+  "files": [
+    {
+      "path": "dovah/settings-panel/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport { useState, type CSSProperties, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahSettingsSection {\n  id: string;\n  title: string;\n  content: ReactNode;\n}\n\nexport interface DovahSettingsPanelProps {\n  sections: DovahSettingsSection[];\n  /** Optional navigation list — defaults to section titles. */\n  nav?: { id: string; label: string; mark?: string }[];\n  activeId?: string;\n  footer?: ReactNode;\n  className?: string;\n  style?: CSSProperties;\n}\n\n/**\n * SkyUI-style settings panel: navigation on the left, sections and rows on\n * the right, optional footer with key hints.\n *\n *   <DovahSettingsPanel\n *     sections={[\n *       { id: \"general\", title: \"General\", content: <>…</> },\n *       { id: \"controls\", title: \"Controls\", content: <>…</> },\n *     ]}\n *   />\n */\nexport function DovahSettingsPanel({\n  sections,\n  nav,\n  activeId,\n  footer,\n  className,\n  style,\n}: DovahSettingsPanelProps) {\n  const [active, setActive] = useState(activeId ?? sections[0]?.id ?? \"\");\n  const current = sections.find((s) => s.id === active) ?? sections[0];\n  const navItems: { id: string; label: string; mark?: string }[] =\n    nav ??\n    sections.map((s) => ({ id: s.id, label: s.title }));\n\n  return (\n    <div className={cn(\"dov-settings dov-panel dov-corners\", className)} style={style}>\n      <div className=\"dov-settings__bar\">\n        {navItems.map((n) => (\n          <button\n            key={n.id}\n            type=\"button\"\n            className={cn(\n              \"dov-settings__nav dov-caps dov-engrave\",\n              n.id === current?.id && \"dov-settings__nav--active\"\n            )}\n            onClick={() => setActive(n.id)}\n          >\n            {n.mark ? <span className=\"dov-settings__nav-rune dov-rune\" aria-hidden>{n.mark}</span> : null}\n            {n.label}\n          </button>\n        ))}\n      </div>\n      <div className=\"dov-settings__body\" key={current?.id}>\n        {current ? current.content : null}\n      </div>\n      {footer ? <div className=\"dov-settings__footer\">{footer}</div> : null}\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/settings-panel/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahSettingsPanel ---------- */\n.dov-shell .dov-settings {\n  display: flex;\n  flex-direction: column;\n  min-height: 300px;\n}\n\n.dov-shell .dov-settings__bar {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 10px 10px 0;\n  border-bottom: 1px solid var(--dov-line);\n  background: rgba(0, 0, 0, calc(0.22 * var(--dov-window-alpha, 1)));\n}\n\n.dov-shell .dov-settings__nav {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  height: 34px;\n  padding: 0 16px;\n  font-size: 12px;\n  color: var(--dov-ink-dim);\n  background: transparent;\n  border: 1px solid transparent;\n  border-bottom: none;\n  border-radius: 3px 3px 0 0;\n  cursor: pointer;\n  transition:\n    color 140ms var(--dov-ease),\n    background-color 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-settings__nav:hover {\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-settings__nav--active {\n  color: var(--dov-accent);\n  background: var(--dov-panel-2);\n  border-color: var(--dov-line);\n  text-shadow: 0 0 10px var(--dov-accent-glow);\n}\n.dov-shell .dov-settings__nav--active::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: -2px;\n  height: 2px;\n  background: var(--dov-accent);\n  box-shadow: 0 0 8px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-settings__nav-rune {\n  font-size: 11px;\n}\n\n.dov-shell .dov-settings__body {\n  flex: 1;\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 4px 28px;\n  align-content: start;\n  padding: 8px 16px 16px;\n  animation: dov-fade 220ms var(--dov-ease);\n}\n\n.dov-shell .dov-settings__footer {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 10px;\n  padding: 10px 16px;\n  border-top: 1px solid var(--dov-line);\n  background: rgba(0, 0, 0, calc(0.2 * var(--dov-window-alpha, 1)));\n}\n\n@media (max-width: 640px) {\n  .dov-shell .dov-settings__body {\n    grid-template-columns: 1fr;\n  }\n}"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/* docs chrome helpers */
+.dov-ghost-copy {
+  font-family: var(--dov-font-cond, sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dov-ink-faint, #6d6352);
+  background: transparent;
+  border: 1px solid var(--dov-line, #3a332a);
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.dov-ghost-copy:hover {
+  color: var(--dov-accent, #ffffff);
+  border-color: var(--dov-line-strong, #8a8a8a);
+}

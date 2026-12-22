@@ -1,0 +1,92 @@
+/* ---------- DovahTabs ---------- */
+.dov-shell .dov-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--dov-panel-2);
+  border: 1px solid var(--dov-line);
+  border-radius: 3px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.dov-shell .dov-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dov-ink-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 140ms var(--dov-ease),
+    background-color 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-tabs__tab:hover {
+  color: var(--dov-ink);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dov-shell .dov-tabs__tab[data-state="active"] {
+  color: var(--dov-accent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 60%),
+    var(--dov-panel-2);
+  border-color: var(--dov-line);
+  text-shadow: 0 0 12px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-tabs__tab[data-state="active"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dov-accent), transparent);
+  opacity: 0.85;
+}
+
+.dov-shell .dov-tabs__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.dov-shell .dov-tabs__panel {
+  margin-top: 14px;
+  animation: dov-fade 200ms var(--dov-ease);
+}
+
+/* paneled tabs — pause menu look */
+.dov-shell .dov-tabs--paneled {
+  width: 100%;
+  justify-content: stretch;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-bottom: 1px solid var(--dov-line);
+  border-radius: 0;
+  padding: 0;
+}
+.dov-shell .dov-tabs--paneled .dov-tabs__tab {
+  flex: 1;
+  height: 36px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+}
+.dov-shell .dov-tabs--paneled .dov-tabs__tab[data-state="active"] {
+  background: linear-gradient(180deg, var(--dov-accent-soft), transparent 70%);
+  border-bottom-color: var(--dov-accent);
+}
+.dov-shell .dov-tabs--paneled .dov-tabs__tab[data-state="active"]::after {
+  display: none;
+}

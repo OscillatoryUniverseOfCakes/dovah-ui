@@ -1,0 +1,30 @@
+/* ---------- DovahKbd ---------- */
+.dov-shell .dov-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  font-family: var(--dov-font-cond), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dov-ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 55%),
+    var(--dov-panel-3);
+  border: 1px solid var(--dov-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 -4px 6px rgba(0, 0, 0, 0.35),
+    0 2px 3px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);
+  line-height: 1;
+}
+
+.dov-shell .dov-kbd--wide {
+  min-width: 34px;
+}

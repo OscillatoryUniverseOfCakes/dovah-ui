@@ -1,0 +1,221 @@
+/* ---------- DovahQuestJournal ---------- */
+.dov-shell .dov-journal {
+  display: grid;
+  grid-template-columns: minmax(210px, 34%) 1fr;
+  height: 420px;
+  overflow: hidden;
+}
+
+/* list pane */
+.dov-shell .dov-journal__list {
+  border-right: 1px solid var(--dov-line);
+  background: rgba(0, 0, 0, calc(0.16 * var(--dov-window-alpha, 1)));
+}
+
+.dov-shell .dov-journal__list-inner {
+  padding: 8px;
+}
+
+.dov-shell .dov-journal__list-cap {
+  padding: 10px 12px 8px;
+  font-size: 11px;
+  color: var(--dov-ink-faint);
+  letter-spacing: 0.22em;
+}
+
+.dov-shell .dov-journal__entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px;
+  font-size: 12px;
+  text-align: left;
+  color: var(--dov-ink-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    color 130ms var(--dov-ease),
+    background-color 130ms var(--dov-ease),
+    border-color 130ms var(--dov-ease);
+}
+
+.dov-shell .dov-journal__entry:hover {
+  color: var(--dov-ink);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dov-shell .dov-journal__entry--current {
+  color: var(--dov-ink);
+  background: var(--dov-accent-soft);
+  border-color: var(--dov-line);
+}
+
+.dov-shell .dov-journal__entry--done {
+  color: var(--dov-ink-faint);
+}
+.dov-shell .dov-journal__entry--done .dov-journal__entry-title {
+  text-decoration: line-through;
+  text-decoration-color: var(--dov-line-strong);
+}
+.dov-shell .dov-journal__entry--done .dov-journal__entry-mark {
+  color: var(--dov-stamina);
+}
+
+.dov-shell .dov-journal__entry--dim {
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-journal__entry-mark {
+  flex: none;
+  width: 12px;
+  color: var(--dov-accent);
+  font-size: 11px;
+}
+
+.dov-shell .dov-journal__entry-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dov-shell .dov-journal__entry-tag {
+  flex: none;
+  transform: scale(0.86);
+  transform-origin: right center;
+}
+
+/* detail pane */
+.dov-shell .dov-journal__rule {
+  display: none;
+}
+
+.dov-shell .dov-journal__detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dov-shell .dov-journal__detail-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.dov-shell .dov-journal__detail-inner {
+  padding: 18px 22px 14px;
+  animation: dov-fade 260ms var(--dov-ease);
+}
+
+.dov-shell .dov-journal__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: var(--dov-ink);
+  letter-spacing: 0.14em;
+}
+
+.dov-shell .dov-journal__flourish {
+  color: var(--dov-accent);
+  font-size: 10px;
+  text-shadow: 0 0 8px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-journal__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--dov-ink-dim);
+}
+
+.dov-shell .dov-journal__sep {
+  margin: 14px 0 10px;
+}
+
+.dov-shell .dov-journal__obj-cap {
+  font-size: 11px;
+  color: var(--dov-ink-faint);
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+
+.dov-shell .dov-journal__objs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dov-shell .dov-journal__obj {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dov-shell .dov-journal__obj-text {
+  font-size: 13.5px;
+  color: var(--dov-ink);
+  transition: color 160ms var(--dov-ease);
+}
+
+.dov-shell .dov-journal__obj-text--done {
+  color: var(--dov-ink-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--dov-line-strong);
+}
+
+.dov-shell .dov-journal__empty {
+  padding: 40px;
+  text-align: center;
+  color: var(--dov-ink-faint);
+}
+
+/* footer */
+.dov-shell .dov-journal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--dov-line);
+  background: rgba(0, 0, 0, calc(0.2 * var(--dov-window-alpha, 1)));
+}
+
+.dov-shell .dov-journal__hints {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dov-shell .dov-journal__hint-text {
+  font-size: 10px;
+  color: var(--dov-ink-faint);
+  letter-spacing: 0.14em;
+}
+
+/* narrow screens: stack panes */
+@media (max-width: 640px) {
+  .dov-shell .dov-journal {
+    grid-template-columns: 1fr;
+    height: auto;
+    max-height: 560px;
+  }
+  .dov-shell .dov-journal__list {
+    border-right: none;
+    border-bottom: 1px solid var(--dov-line);
+    max-height: 220px;
+  }
+  .dov-shell .dov-journal__rule {
+    display: block;
+  }
+  .dov-shell .dov-journal__detail {
+    min-height: 260px;
+  }
+}

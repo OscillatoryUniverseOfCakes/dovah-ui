@@ -1,0 +1,87 @@
+/* ---------- DovahLoadingScreen ---------- */
+.dov-shell .dov-loading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 320px;
+  padding: 40px 24px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.08), transparent 55%),
+    var(--dov-bg);
+}
+
+/* rune ring */
+.dov-shell .dov-loading__ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 6px;
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.6),
+    0 0 24px var(--dov-accent-glow);
+  animation: dov-ring 16s linear infinite;
+}
+
+.dov-shell .dov-loading__ring-inner {
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed var(--dov-line);
+  border-radius: 50%;
+  animation: dov-ring 8s linear infinite reverse;
+}
+
+.dov-shell .dov-loading__rune {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 11px;
+  color: var(--dov-accent);
+  text-shadow: 0 0 8px var(--dov-accent-glow);
+  transform: rotate(calc(var(--dov-ring-i) * 360deg / var(--dov-ring-n) - 90deg))
+    translateY(-58px);
+}
+
+.dov-shell .dov-loading__title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0.34em;
+  color: var(--dov-ink);
+  text-indent: 0.34em; /* keep letters optically centred */
+}
+
+.dov-shell .dov-loading__flourish {
+  font-size: 14px;
+  color: var(--dov-accent);
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-loading__sub {
+  margin-top: -8px;
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-loading__bar {
+  width: min(280px, 80%);
+}
+
+.dov-shell .dov-loading__tip {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  text-align: center;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--dov-ink-faint);
+}

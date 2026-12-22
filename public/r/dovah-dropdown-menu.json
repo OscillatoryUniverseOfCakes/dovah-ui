@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-dropdown-menu",
+  "type": "registry:ui",
+  "description": "Stone list menus with shortcuts.",
+  "dependencies": [
+    "@radix-ui/react-dropdown-menu"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/dropdown-menu/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as DropdownPrimitive from \"@radix-ui/react-dropdown-menu\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useDovahPortal } from \"@/components/dovah/settings\";\n\nexport const DovahDropdown = DropdownPrimitive.Root;\nexport const DovahDropdownTrigger = DropdownPrimitive.Trigger;\n\nexport const DovahDropdownContent = forwardRef<\n  ElementRef<typeof DropdownPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof DropdownPrimitive.Content>\n>(({ className, sideOffset = 6, ...props }, ref) => {\n  const portal = useDovahPortal();\n  return (\n    <DropdownPrimitive.Portal container={portal}>\n      <DropdownPrimitive.Content\n        ref={ref}\n        sideOffset={sideOffset}\n        className={cn(\"dov-menu dov-panel\", className)}\n        {...props}\n      />\n    </DropdownPrimitive.Portal>\n  );\n});\nDovahDropdownContent.displayName = \"DovahDropdownContent\";\n\nexport const DovahDropdownItem = forwardRef<\n  ElementRef<typeof DropdownPrimitive.Item>,\n  ComponentPropsWithoutRef<typeof DropdownPrimitive.Item>\n>(({ className, ...props }, ref) => (\n  <DropdownPrimitive.Item ref={ref} className={cn(\"dov-menu__item dov-caps\", className)} {...props} />\n));\nDovahDropdownItem.displayName = \"DovahDropdownItem\";\n\nexport const DovahDropdownLabel = forwardRef<\n  ElementRef<typeof DropdownPrimitive.Label>,\n  ComponentPropsWithoutRef<typeof DropdownPrimitive.Label>\n>(({ className, ...props }, ref) => (\n  <DropdownPrimitive.Label ref={ref} className={cn(\"dov-menu__label\", className)} {...props} />\n));\nDovahDropdownLabel.displayName = \"DovahDropdownLabel\";\n\nexport const DovahDropdownSeparator = forwardRef<\n  ElementRef<typeof DropdownPrimitive.Separator>,\n  ComponentPropsWithoutRef<typeof DropdownPrimitive.Separator>\n>(({ className, ...props }, ref) => (\n  <DropdownPrimitive.Separator ref={ref} className={cn(\"dov-menu__sep\", className)} {...props} />\n));\nDovahDropdownSeparator.displayName = \"DovahDropdownSeparator\";\n\n/**\n * Stone list menu with keyboard support.\n *\n *   <DovahDropdown>\n *     <DovahDropdownTrigger asChild>\n *       <DovahButton>Weapons <span aria-hidden>▾</span></DovahButton>\n *     </DovahDropdownTrigger>\n *     <DovahDropdownContent>\n *       <DovahDropdownItem>Iron Sword</DovahDropdownItem>\n *       <DovahDropdownItem>…</DovahDropdownItem>\n *     </DovahDropdownContent>\n *   </DovahDropdown>\n */\nexport function DovahDropdownShortcut({ children, className }: { children?: ReactNode; className?: string }) {\n  return <span className={cn(\"dov-menu__shortcut\", className)}>{children}</span>;\n}"
+    },
+    {
+      "path": "dovah/dropdown-menu/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahDropdown ---------- */\n.dov-shell .dov-menu {\n  z-index: 60;\n  min-width: 198px;\n  padding: 6px;\n  animation: dov-rise 160ms var(--dov-ease);\n  border-radius: var(--dov-radius);\n}\n\n.dov-shell .dov-menu__item {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 8px 12px;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--dov-ink);\n  border: 1px solid transparent;\n  border-radius: 2px;\n  cursor: pointer;\n  user-select: none;\n  outline: none;\n  transition:\n    background-color 120ms var(--dov-ease),\n    color 120ms var(--dov-ease);\n}\n\n.dov-shell .dov-menu__item[data-highlighted] {\n  color: var(--dov-accent);\n  background: var(--dov-accent-soft);\n  border-color: var(--dov-line);\n}\n\n.dov-shell .dov-menu__item[data-disabled] {\n  opacity: 0.4;\n  pointer-events: none;\n}\n\n.dov-shell .dov-menu__label {\n  display: block;\n  padding: 8px 12px 4px;\n  font-family: var(--dov-font-cond), sans-serif;\n  font-size: 10px;\n  text-transform: uppercase;\n  letter-spacing: 0.18em;\n  color: var(--dov-ink-faint);\n}\n\n.dov-shell .dov-menu__sep {\n  height: 1px;\n  margin: 6px 8px;\n  background: var(--dov-line-soft);\n}\n\n.dov-shell .dov-menu__shortcut {\n  margin-left: auto;\n  font-family: var(--dov-font-mono), monospace;\n  font-size: 11px;\n  color: var(--dov-ink-faint);\n}"
+    }
+  ]
+}

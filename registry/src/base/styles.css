@@ -1,0 +1,301 @@
+/* ============================================================
+   DOVAH UI — base styles
+   Scoped to `.dov-shell`. Flat black, bone-white type, hairline
+   greys, Celtic corner knots. No gold, no runes, no glow.
+   Every component stylesheet builds on the tokens below.
+   ============================================================ */
+
+/* ---------- tokens ---------- */
+.dov-shell {
+  /* Window translucency: 1 = opaque (opacity slider at 0),
+     0.3 = 70 % see-through. All panel tokens follow it. */
+  --dov-window-alpha: 1;
+  --dov-bg: #000;
+  --dov-panel: rgba(5, 5, 5, var(--dov-window-alpha));
+  --dov-panel-solid: rgba(10, 10, 10, var(--dov-window-alpha));
+  --dov-panel-2: rgba(15, 15, 15, var(--dov-window-alpha));
+  --dov-panel-3: rgba(20, 20, 20, var(--dov-window-alpha));
+  --dov-ink: #ededed;
+  --dov-ink-dim: #9c9c9c;
+  --dov-ink-faint: #5f5f5f;
+  --dov-line: #2c2c2c;
+  --dov-line-soft: #1c1c1c;
+  --dov-line-strong: #8a8a8a;
+  --dov-accent: #ffffff;
+  --dov-accent-ink: #000;
+  --dov-accent-soft: rgba(255, 255, 255, 0.08);
+  --dov-accent-glow: rgba(255, 255, 255, 0.22);
+  --dov-health: #a33c3c;
+  --dov-health-soft: rgba(163, 60, 60, 0.16);
+  --dov-magicka: #3566c4;
+  --dov-magicka-soft: rgba(53, 102, 196, 0.16);
+  --dov-stamina: #3f9448;
+  --dov-stamina-soft: rgba(63, 148, 72, 0.16);
+  --dov-danger: #cf6f68;
+  --dov-ok: #4da35a;
+  --dov-ice: #c9d2dc;
+  --dov-radius: 3px;
+  --dov-radius-lg: 6px;
+  --dov-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dov-font-mono: var(--dov-font-cond);
+
+  color-scheme: dark;
+  background-color: var(--dov-bg);
+  color: var(--dov-ink);
+  font-family: var(--dov-font-cond), "Futura Condensed", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* bundled mountain artwork, dimmed behind the UI */
+.dov-shell[data-background="image"] {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("./assets/background.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  background-attachment: fixed;
+}
+
+/* ---------- base plumbing ---------- */
+.dov-shell,
+.dov-shell *,
+.dov-shell *::before,
+.dov-shell *::after {
+  box-sizing: border-box;
+}
+
+.dov-shell ::selection {
+  background: var(--dov-accent);
+  color: var(--dov-accent-ink);
+}
+
+.dov-shell :focus-visible {
+  outline: 1px solid var(--dov-accent);
+  outline-offset: 2px;
+}
+
+.dov-shell,
+.dov-shell button,
+.dov-shell input,
+.dov-shell textarea,
+.dov-shell select {
+  font-family: inherit;
+}
+
+/* ---------- typography helpers ---------- */
+.dov-caps {
+  font-family: var(--dov-font-cond), "Futura Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+}
+
+.dov-display {
+  font-family: var(--dov-font-display), "Futura Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.dov-serif {
+  font-family: var(--dov-font-serif), "Futura Condensed", sans-serif;
+  font-weight: 300;
+}
+
+.dov-engrave {
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+/* kept for compatibility; renders as plain caps */
+.dov-rune {
+  font-family: var(--dov-font-cond), "Futura Condensed", sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- shared surfaces ---------- */
+.dov-panel {
+  background-color: var(--dov-panel);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: var(--dov-radius);
+  position: relative;
+}
+
+.dov-filigree {
+  position: relative;
+}
+.dov-filigree::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--dov-line);
+  border-radius: calc(var(--dov-radius) - 1px);
+  pointer-events: none;
+}
+
+/* Celtic corner knots — ornate only where edges meet */
+.dov-corners {
+  position: relative;
+}
+
+.knot-tl,
+.dov-corners::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><path d='M2.5 15.5V2.5H15.5' fill='none' stroke='%238a8a8a' stroke-width='1.2'/><path d='M6.5 5.5h4v4h-4v-2.5h2' fill='none' stroke='%238a8a8a' stroke-width='1'/><path d='M15.5 8.5a7 7 0 0 0-7 7' fill='none' stroke='%238a8a8a' stroke-width='1'/></svg>");
+}
+
+.knot-tr,
+.dov-corners::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><g transform='translate(16 0) scale(-1 1)'><path d='M2.5 15.5V2.5H15.5' fill='none' stroke='%238a8a8a' stroke-width='1.2'/><path d='M6.5 5.5h4v4h-4v-2.5h2' fill='none' stroke='%238a8a8a' stroke-width='1'/><path d='M15.5 8.5a7 7 0 0 0-7 7' fill='none' stroke='%238a8a8a' stroke-width='1'/></g></svg>");
+}
+
+.dov-corners {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><g transform='translate(0 16) scale(1 -1)'><path d='M2.5 15.5V2.5H15.5' fill='none' stroke='%238a8a8a' stroke-width='1.2'/><path d='M6.5 5.5h4v4h-4v-2.5h2' fill='none' stroke='%238a8a8a' stroke-width='1'/><path d='M15.5 8.5a7 7 0 0 0-7 7' fill='none' stroke='%238a8a8a' stroke-width='1'/></g></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><g transform='translate(16 16) scale(-1 -1)'><path d='M2.5 15.5V2.5H15.5' fill='none' stroke='%238a8a8a' stroke-width='1.2'/><path d='M6.5 5.5h4v4h-4v-2.5h2' fill='none' stroke='%238a8a8a' stroke-width='1'/><path d='M15.5 8.5a7 7 0 0 0-7 7' fill='none' stroke='%238a8a8a' stroke-width='1'/></g></svg>");
+  background-position: 0 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* hairline keyline under headers */
+.dov-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dov-ink-dim);
+}
+.dov-rule::before,
+.dov-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dov-line-strong) 30%,
+    var(--dov-line-strong) 70%,
+    transparent
+  );
+}
+
+/* ---------- scrollbars ---------- */
+.dov-shell *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dov-shell *::-webkit-scrollbar-track {
+  background: var(--dov-panel-solid);
+}
+.dov-shell *::-webkit-scrollbar-thumb {
+  background: var(--dov-line);
+  border: 2px solid var(--dov-panel-solid);
+  border-radius: 4px;
+}
+.dov-shell *::-webkit-scrollbar-thumb:hover {
+  background: var(--dov-line-strong);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes dov-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes dov-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes dov-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dov-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dov-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dov-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes dov-rays {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes dov-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dov-shell *,
+  .dov-shell *::before,
+  .dov-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

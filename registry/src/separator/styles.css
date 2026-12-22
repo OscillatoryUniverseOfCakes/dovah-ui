@@ -1,0 +1,86 @@
+/* ---------- DovahSeparator ---------- */
+.dov-shell .dov-separator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* two parallel strands entering the knot (38% / 63% of row height, like the original) */
+.dov-shell .dov-separator__strands {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4.8px;
+}
+
+/* strands tuck UNDER the knot svg so the entry reads as one piece */
+.dov-shell .dov-separator__strands:first-of-type {
+  margin-right: -13px;
+}
+.dov-shell .dov-separator__strands:last-of-type {
+  margin-left: -13px;
+}
+
+.dov-shell .dov-separator__line {
+  height: 2.5px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dov-line-strong) 15%,
+    var(--dov-line-strong) 100%
+  );
+  opacity: 0.7;
+}
+
+/* Journal-Basic knot: potrace-vectorised from the game resource (incl. strand entry) */
+.dov-shell .dov-separator__knot {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 26px;
+  overflow: visible;
+}
+
+.dov-shell .dov-separator__knot g {
+  opacity: 1;
+}
+
+/* clean central gap between the mirrored knots (no glyph case) */
+.dov-shell .dov-separator__gap {
+  flex: 0 0 auto;
+  width: 30px;
+}
+
+.dov-shell .dov-separator__glyph {
+  color: var(--dov-accent);
+  font-size: 13px;
+  opacity: 0.9;
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+/* vertical */
+.dov-shell .dov-separator--vertical {
+  flex-direction: column;
+  gap: 10px;
+  width: auto;
+  height: 100%;
+}
+.dov-shell .dov-separator--vertical .dov-separator__line {
+  flex: 1;
+  width: 1px;
+  height: auto;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--dov-line-strong) 35%,
+    var(--dov-line-strong) 65%,
+    transparent
+  );
+}
+.dov-shell .dov-separator--vertical .dov-separator__flourish {
+  color: var(--dov-accent);
+  font-size: 13px;
+}

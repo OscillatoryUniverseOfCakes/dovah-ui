@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-textarea",
+  "type": "registry:ui",
+  "description": "Engraved multi-line fields — scrolls, journals, letters.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/textarea/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { forwardRef, type TextareaHTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahTextareaProps\n  extends TextareaHTMLAttributes<HTMLTextAreaElement> {\n  mono?: boolean;\n}\n\n/**\n * Engraved multi-line field — for scrolls, journals and letters.\n */\nexport const DovahTextarea = forwardRef<HTMLTextAreaElement, DovahTextareaProps>(\n  ({ className, mono = false, ...props }, ref) => (\n    <textarea\n      ref={ref}\n      className={cn(\"dov-textarea\", mono && \"dov-input--mono\", className)}\n      {...props}\n    />\n  )\n);\nDovahTextarea.displayName = \"DovahTextarea\";"
+    },
+    {
+      "path": "dovah/textarea/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahTextarea ---------- */\n.dov-shell .dov-textarea {\n  width: 100%;\n  min-height: 96px;\n  padding: 10px 12px;\n  font-family: var(--dov-font-serif), Georgia, serif;\n  font-size: 14px;\n  line-height: 1.6;\n  color: var(--dov-ink);\n  background: var(--dov-panel-2);\n  border: 1px solid var(--dov-line);\n  border-radius: var(--dov-radius);\n  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);\n  resize: vertical;\n  transition:\n    border-color 160ms var(--dov-ease),\n    box-shadow 160ms var(--dov-ease);\n}\n\n.dov-shell .dov-textarea::placeholder {\n  color: var(--dov-ink-faint);\n  font-style: italic;\n}\n\n.dov-shell .dov-textarea:hover {\n  border-color: var(--dov-line-strong);\n}\n\n.dov-shell .dov-textarea:focus {\n  outline: none;\n  border-color: var(--dov-accent);\n  box-shadow:\n    inset 0 2px 6px rgba(0, 0, 0, 0.35),\n    0 0 0 1px var(--dov-accent-soft),\n    0 0 12px var(--dov-accent-glow);\n}"
+    }
+  ]
+}

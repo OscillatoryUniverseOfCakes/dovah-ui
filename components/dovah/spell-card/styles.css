@@ -1,0 +1,89 @@
+/* ---------- DovahSpellCard ---------- */
+.dov-shell .dov-spell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  min-width: 220px;
+  transition:
+    border-color 180ms var(--dov-ease),
+    box-shadow 180ms var(--dov-ease),
+    transform 180ms var(--dov-ease);
+}
+
+.dov-shell .dov-spell:hover {
+  border-color: var(--dov-line-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 22px var(--dov-accent-glow),
+    0 10px 30px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.dov-shell .dov-spell__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dov-shell .dov-spell__glyph {
+  flex: none;
+  font-size: 17px;
+  color: var(--dov-accent);
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-spell__name {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-spell__level {
+  transform: scale(0.9);
+  transform-origin: right center;
+}
+
+.dov-shell .dov-spell__desc {
+  margin: 0;
+  min-height: 40px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dov-ink-dim);
+}
+
+.dov-shell .dov-spell__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--dov-line-soft);
+}
+
+.dov-shell .dov-spell__school {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-spell__cost {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.dov-shell .dov-spell__cost-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-spell__cost-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dov-accent);
+  text-shadow: 0 0 8px var(--dov-accent-glow);
+}

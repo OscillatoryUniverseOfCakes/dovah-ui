@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-dialogue",
+  "type": "registry:ui",
+  "description": "Bottom dialogue box with speaker and lines.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base",
+    "dovah-kbd"
+  ],
+  "files": [
+    {
+      "path": "dovah/dialogue/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { DovahKbd } from \"@/components/dovah/kbd\";\n\nexport interface DovahDialogueProps {\n  /** Speaker name — shown as a gilded caption. */\n  name: string;\n  /** All remaining lines; the first is shown, clicking advances. */\n  lines: string[];\n  /** Fades the box out when all lines are consumed. */\n  dismissOnEnd?: boolean;\n  /** Bottom-right hint. Defaults to a Continue key hint. */\n  hint?: ReactNode;\n  className?: string;\n}\n\n/**\n * The dialogue box: a speaker's name, the current line, advance on click.\n *\n *   <DovahDialogue\n *     name=\"Esbern\"\n *     lines={[\n *       \"You're the one from the legends.\",\n *       \"The Dragonborn.\"\n *     ]}\n *   />\n */\nexport function DovahDialogue({\n  name,\n  lines,\n  dismissOnEnd = true,\n  hint,\n  className,\n}: DovahDialogueProps) {\n  const [index, setIndex] = useState(0);\n  const ended = index >= lines.length;\n  if ((dismissOnEnd && ended) || lines.length === 0) {\n    return null;\n  }\n  const line = lines[index];\n  return (\n    <div\n      className={cn(\"dov-dialogue dov-panel dov-corners\", className)}\n      onClick={() => setIndex((i) => Math.min(i + 1, lines.length))}\n      role=\"button\"\n      tabIndex={0}\n      onKeyDown={(e) => {\n        if (e.key === \"Enter\" || e.key === \" \") {\n          e.preventDefault();\n          setIndex((i) => Math.min(i + 1, lines.length));\n        }\n      }}\n    >\n      <div className=\"dov-dialogue__body\">\n        <div className=\"dov-dialogue__name dov-caps dov-engrave\">{name}</div>\n        <p className=\"dov-dialogue__line\" key={index}>{line}</p>\n      </div>\n      <div className=\"dov-dialogue__hint\">\n        {hint ?? (\n          <>\n            <DovahKbd>E</DovahKbd>\n            <span className=\"dov-dialogue__hint-text dov-caps\">Continue</span>\n          </>\n        )}\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/dialogue/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahDialogue ---------- */\n.dov-shell .dov-dialogue {\n  display: flex;\n  align-items: flex-start;\n  gap: 14px;\n  padding: 14px 18px;\n  max-width: 640px;\n  cursor: pointer;\n  animation: dov-rise 240ms var(--dov-ease);\n}\n\n.dov-shell .dov-dialogue__flourish {\n  flex: none;\n  margin-top: 4px;\n  color: var(--dov-accent);\n  font-size: 12px;\n  text-shadow: 0 0 10px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-dialogue__body {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.dov-shell .dov-dialogue__name {\n  font-size: 12px;\n  color: var(--dov-accent);\n  text-shadow: 0 0 10px var(--dov-accent-glow);\n  letter-spacing: 0.22em;\n}\n\n.dov-shell .dov-dialogue__line {\n  margin: 0;\n  font-size: 15px;\n  line-height: 1.6;\n  color: var(--dov-ink);\n  animation: dov-fade 200ms var(--dov-ease);\n}\n\n.dov-shell .dov-dialogue__hint {\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  align-self: flex-end;\n}\n\n.dov-shell .dov-dialogue__hint-text {\n  font-size: 10px;\n  color: var(--dov-ink-faint);\n  letter-spacing: 0.14em;\n}"
+    }
+  ]
+}

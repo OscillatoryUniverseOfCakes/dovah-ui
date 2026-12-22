@@ -1,0 +1,105 @@
+/* ---------- DovahSelect ---------- */
+.dov-shell .dov-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dov-ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 55%),
+    var(--dov-panel-2);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-color 140ms var(--dov-ease),
+    box-shadow 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-select:hover {
+  border-color: var(--dov-accent);
+  box-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-select[data-placeholder] {
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-select__arrow {
+  color: var(--dov-accent);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.dov-shell .dov-select__content {
+  z-index: 60;
+  min-width: var(--radix-select-trigger-width);
+  max-height: min(320px, 60vh);
+  padding: 6px;
+  animation: dov-rise 150ms var(--dov-ease);
+}
+
+.dov-shell .dov-select__viewport {
+  padding: 0;
+}
+
+.dov-shell .dov-select__label {
+  padding: 8px 12px 4px;
+  font-family: var(--dov-font-cond), sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-select__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 30px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dov-ink);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.dov-shell .dov-select__item[data-highlighted] {
+  color: var(--dov-accent);
+  background: var(--dov-accent-soft);
+  border-color: var(--dov-line);
+}
+
+.dov-shell .dov-select__item[data-state="checked"] {
+  color: var(--dov-accent);
+}
+
+.dov-shell .dov-select__item[data-disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.dov-shell .dov-select__check {
+  position: absolute;
+  left: 10px;
+  font-size: 10px;
+  color: var(--dov-accent);
+}
+
+.dov-shell .dov-select__scroll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  color: var(--dov-ink-faint);
+  font-size: 9px;
+}

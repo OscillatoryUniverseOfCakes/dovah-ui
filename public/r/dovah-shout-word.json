@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-shout-word",
+  "type": "registry:ui",
+  "description": "Thu'um words: display lettering with soft shadow subtitles.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/shout-word/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type DovahShoutTone = \"frost\" | \"fire\" | \"shock\" | \"gold\" | \"void\";\n\nexport interface DovahShoutWordProps {\n  /** The word itself, e.g. \"FUS\". */\n  word: string;\n  /** Optional line under the word (the shout's meaning). */\n  meaning?: string;\n  tone?: DovahShoutTone;\n  size?: \"sm\" | \"md\" | \"lg\";\n  className?: string;\n  style?: CSSProperties;\n}\n\n/**\n * A Thu'um word: engraved display lettering with a soft white shadow.\n *\n *   <DovahShoutWord word=\"Fus\" meaning=\"Force\" tone=\"frost\" />\n */\nexport function DovahShoutWord({\n  word,\n  meaning,\n  tone = \"gold\",\n  size = \"md\",\n  className,\n  style,\n}: DovahShoutWordProps) {\n  return (\n    <div className={cn(\"dov-shout\", `dov-shout--${tone}`, `dov-shout--${size}`, className)} style={style}>\n      <div className=\"dov-shout__word dov-display dov-engrave\">{word}</div>\n      {meaning ? <div className=\"dov-shout__meaning dov-caps\">{meaning}</div> : null}\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/shout-word/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahShoutWord ---------- */\n.dov-shell .dov-shout {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n}\n\n.dov-shell .dov-shout__word {\n  font-size: 30px;\n  letter-spacing: 0.24em;\n  text-indent: 0.24em;\n  line-height: 1.1;\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-shout__runes {\n  font-size: 15px;\n  letter-spacing: 0.42em;\n  text-indent: 0.42em;\n  color: var(--dov-accent);\n  text-shadow: 0 0 12px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-shout__meaning {\n  margin-top: 4px;\n  font-size: 10px;\n  letter-spacing: 0.3em;\n  color: var(--dov-ink-faint);\n}\n\n/* sizes */\n.dov-shell .dov-shout--sm .dov-shout__word {\n  font-size: 20px;\n}\n.dov-shell .dov-shout--sm .dov-shout__runes {\n  font-size: 11px;\n}\n.dov-shell .dov-shout--lg .dov-shout__word {\n  font-size: 46px;\n}\n.dov-shell .dov-shout--lg .dov-shout__runes {\n  font-size: 19px;\n}\n\n/* tones */\n.dov-shell .dov-shout--frost .dov-shout__word {\n  color: var(--dov-ice);\n  text-shadow: 0 0 16px rgba(205, 212, 220, 0.45);\n}\n.dov-shell .dov-shout--frost .dov-shout__runes {\n  color: var(--dov-ice);\n  text-shadow: 0 0 10px rgba(205, 212, 220, 0.5);\n}\n\n.dov-shell .dov-shout--fire .dov-shout__word {\n  color: #cccccc;\n  text-shadow: 0 0 16px rgba(190, 150, 140, 0.45);\n}\n.dov-shell .dov-shout--fire .dov-shout__runes {\n  color: #cccccc;\n  text-shadow: 0 0 10px rgba(190, 150, 140, 0.5);\n}\n\n.dov-shell .dov-shout--shock .dov-shout__word {\n  color: #e2e6ec;\n  text-shadow: 0 0 16px rgba(180, 190, 202, 0.5);\n}\n.dov-shell .dov-shout--shock .dov-shout__runes {\n  color: #c8ced6;\n  text-shadow: 0 0 10px rgba(180, 190, 202, 0.55);\n}\n\n.dov-shell .dov-shout--gold .dov-shout__word {\n  color: var(--dov-accent);\n  text-shadow: 0 0 18px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-shout--void .dov-shout__word {\n  color: var(--dov-ink-dim);\n  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);\n}\n.dov-shell .dov-shout--void .dov-shout__runes {\n  color: var(--dov-ink-faint);\n}"
+    }
+  ]
+}

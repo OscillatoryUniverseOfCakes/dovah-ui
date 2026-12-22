@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-scroll-area",
+  "type": "registry:ui",
+  "description": "Thin engraved scrollbars for overflowing panels.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/scroll-area/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as ScrollAreaPrimitive from \"@radix-ui/react-scroll-area\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahScrollArea = forwardRef<\n  ElementRef<typeof ScrollAreaPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>\n>(({ className, children, ...props }, ref) => (\n  <ScrollAreaPrimitive.Root ref={ref} className={cn(\"dov-scroll\", className)} {...props}>\n    <ScrollAreaPrimitive.Viewport className=\"dov-scroll__viewport\">\n      {children}\n    </ScrollAreaPrimitive.Viewport>\n    <ScrollAreaPrimitive.Scrollbar orientation=\"vertical\" className=\"dov-scroll__bar dov-scroll__bar--v\">\n      <ScrollAreaPrimitive.Thumb className=\"dov-scroll__thumb\" />\n    </ScrollAreaPrimitive.Scrollbar>\n    <ScrollAreaPrimitive.Scrollbar orientation=\"horizontal\" className=\"dov-scroll__bar dov-scroll__bar--h\">\n      <ScrollAreaPrimitive.Thumb className=\"dov-scroll__thumb\" />\n    </ScrollAreaPrimitive.Scrollbar>\n    <ScrollAreaPrimitive.Corner className=\"dov-scroll__corner\" />\n  </ScrollAreaPrimitive.Root>\n));\nDovahScrollArea.displayName = \"DovahScrollArea\";"
+    },
+    {
+      "path": "dovah/scroll-area/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahScrollArea ---------- */\n.dov-shell .dov-scroll {\n  position: relative;\n  overflow: hidden;\n  height: 100%;\n}\n\n.dov-shell .dov-scroll__viewport {\n  width: 100%;\n  height: 100%;\n}\n\n.dov-shell .dov-scroll__bar {\n  display: flex;\n  touch-action: none;\n  user-select: none;\n  background: rgba(0, 0, 0, calc(0.3 * var(--dov-window-alpha, 1)));\n  transition:\n    background-color 160ms var(--dov-ease),\n    opacity 160ms var(--dov-ease);\n}\n.dov-shell .dov-scroll__bar:hover {\n  background: rgba(0, 0, 0, calc(0.5 * var(--dov-window-alpha, 1)));\n}\n\n.dov-shell .dov-scroll__bar--v {\n  width: 9px;\n  padding: 2px 0;\n  border-left: 1px solid var(--dov-line-soft);\n}\n.dov-shell .dov-scroll__bar--h {\n  height: 9px;\n  padding: 0 2px;\n  border-top: 1px solid var(--dov-line-soft);\n}\n\n.dov-shell .dov-scroll__thumb {\n  position: relative;\n  flex: 1;\n  background: var(--dov-line-strong);\n  border-radius: 2px;\n}\n.dov-shell .dov-scroll__thumb::before {\n  content: \"\";\n  position: absolute;\n  inset: 1px;\n  border: 1px solid rgba(0, 0, 0, 0.35);\n  border-radius: 1px;\n}\n.dov-shell .dov-scroll__thumb:hover {\n  background: var(--dov-accent);\n}\n\n.dov-shell .dov-scroll__corner {\n  background: var(--dov-bg);\n}"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-switch",
+  "type": "registry:ui",
+  "description": "Toggle levers with an engraved knob.",
+  "dependencies": [
+    "@radix-ui/react-switch"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/switch/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as SwitchPrimitive from \"@radix-ui/react-switch\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahSwitch = forwardRef<\n  ElementRef<typeof SwitchPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>\n>(({ className, ...props }, ref) => (\n  <SwitchPrimitive.Root ref={ref} className={cn(\"dov-switch\", className)} {...props}>\n    <SwitchPrimitive.Thumb className=\"dov-switch__thumb\" />\n  </SwitchPrimitive.Root>\n));\nDovahSwitch.displayName = \"DovahSwitch\";\n\n/**\n * Toggle lever with a gold knob.\n *\n *   <label className=\"dov-switch__row\">\n *     <DovahSwitch defaultChecked aria-label=\"HUD enabled\" />\n *     <span>HUD</span>\n *   </label>\n */\nexport function DovahSwitchRow({\n  checked,\n  defaultChecked,\n  onCheckedChange,\n  label,\n}: {\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  label: string;\n}) {\n  return (\n    <label className=\"dov-switch__row\">\n      <span className=\"dov-switch__row-label\">{label}</span>\n      <DovahSwitch checked={checked} defaultChecked={defaultChecked} onCheckedChange={onCheckedChange} />\n    </label>\n  );\n}"
+    },
+    {
+      "path": "dovah/switch/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahSwitch ---------- */\n.dov-shell .dov-switch {\n  position: relative;\n  width: 38px;\n  height: 20px;\n  flex: none;\n  padding: 0;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 55%),\n    rgba(0, 0, 0, 0.45);\n  border: 1px solid var(--dov-line-strong);\n  border-radius: 10px;\n  box-shadow:\n    inset 0 2px 5px rgba(0, 0, 0, 0.5),\n    inset 0 -1px 0 rgba(255, 255, 255, 0.04);\n  cursor: pointer;\n  transition:\n    border-color 140ms var(--dov-ease),\n    box-shadow 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-switch[data-state=\"checked\"] {\n  background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.32 * var(--dov-window-alpha, 1))), rgba(255, 255, 255, calc(0.12 * var(--dov-window-alpha, 1))));\n  border-color: var(--dov-accent);\n  box-shadow:\n    inset 0 2px 5px rgba(0, 0, 0, 0.35),\n    0 0 10px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-switch__thumb {\n  display: block;\n  width: 14px;\n  height: 14px;\n  margin: 2px;\n  border-radius: 7px;\n  background:\n    linear-gradient(180deg, #f2f2f2, var(--dov-accent) 60%, #666666);\n  border: 1px solid #5c5c5c;\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.5),\n    0 2px 4px rgba(0, 0, 0, 0.5);\n  transition: transform 160ms var(--dov-ease);\n}\n.dov-shell .dov-switch[data-state=\"checked\"] .dov-switch__thumb {\n  transform: translateX(18px);\n}\n.dov-shell .dov-switch:disabled {\n  opacity: 0.45;\n  cursor: not-allowed;\n}\n\n.dov-shell .dov-switch__row {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.dov-shell .dov-switch__row-label {\n  font-size: 13.5px;\n  color: var(--dov-ink);\n}"
+    }
+  ]
+}

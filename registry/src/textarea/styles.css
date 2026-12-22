@@ -1,0 +1,36 @@
+/* ---------- DovahTextarea ---------- */
+.dov-shell .dov-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  font-family: var(--dov-font-serif), Georgia, serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dov-ink);
+  background: var(--dov-panel-2);
+  border: 1px solid var(--dov-line);
+  border-radius: var(--dov-radius);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  resize: vertical;
+  transition:
+    border-color 160ms var(--dov-ease),
+    box-shadow 160ms var(--dov-ease);
+}
+
+.dov-shell .dov-textarea::placeholder {
+  color: var(--dov-ink-faint);
+  font-style: italic;
+}
+
+.dov-shell .dov-textarea:hover {
+  border-color: var(--dov-line-strong);
+}
+
+.dov-shell .dov-textarea:focus {
+  outline: none;
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--dov-accent-soft),
+    0 0 12px var(--dov-accent-glow);
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-table",
+  "type": "registry:ui",
+  "description": "Journal-style tables: caps header, hover rows, mono numbers.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/table/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { forwardRef, type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahTable = forwardRef<HTMLTableElement, HTMLAttributes<HTMLTableElement>>(\n  ({ className, ...props }, ref) => (\n    <div className={cn(\"dov-table__wrap\", \"dov-panel\")}>\n      <table ref={ref} className={cn(\"dov-table\", className)} {...props} />\n    </div>\n  )\n);\nDovahTable.displayName = \"DovahTable\";\n\nexport const DovahTableHeader = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(\n  ({ className, ...props }, ref) => <thead ref={ref} className={cn(\"dov-table__head\", className)} {...props} />\n);\nDovahTableHeader.displayName = \"DovahTableHeader\";\n\nexport const DovahTableBody = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTMLTableSectionElement>>(\n  ({ className, ...props }, ref) => <tbody ref={ref} className={cn(\"dov-table__body\", className)} {...props} />\n);\nDovahTableBody.displayName = \"DovahTableBody\";\n\nexport const DovahTableRow = forwardRef<HTMLTableRowElement, HTMLAttributes<HTMLTableRowElement>>(\n  ({ className, ...props }, ref) => <tr ref={ref} className={cn(\"dov-table__row\", className)} {...props} />\n);\nDovahTableRow.displayName = \"DovahTableRow\";\n\nexport const DovahTableHead = forwardRef<HTMLTableCellElement, ThHTMLAttributes<HTMLTableCellElement>>(\n  ({ className, ...props }, ref) => (\n    <th ref={ref} className={cn(\"dov-table__th dov-caps dov-engrave\", className)} {...props} />\n  )\n);\nDovahTableHead.displayName = \"DovahTableHead\";\n\nexport const DovahTableCell = forwardRef<HTMLTableCellElement, TdHTMLAttributes<HTMLTableCellElement>>(\n  ({ className, ...props }, ref) => <td ref={ref} className={cn(\"dov-table__td\", className)} {...props} />\n);\nDovahTableCell.displayName = \"DovahTableCell\";\n\n/**\n * Journal-style table.\n *\n *   <DovahTable>\n *     <DovahTableHeader>…</DovahTableHeader>\n *     <DovahTableBody>\n *       <DovahTableRow>\n *         <DovahTableCell>Iron Sword</DovahTableCell>\n *         <DovahTableCell className=\"dov-table__num\">14</DovahTableCell>\n *       </DovahTableRow>\n *     </DovahTableBody>\n *   </DovahTable>\n */\nexport const DovahTableCaption = forwardRef<HTMLTableCaptionElement, HTMLAttributes<HTMLTableCaptionElement>>(\n  ({ className, ...props }, ref) => (\n    <caption ref={ref} className={cn(\"dov-table__caption dov-caps\", className)} {...props} />\n  )\n);\nDovahTableCaption.displayName = \"DovahTableCaption\";"
+    },
+    {
+      "path": "dovah/table/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahTable ---------- */\n.dov-shell .dov-table__wrap {\n  overflow-x: auto;\n  overflow-y: auto;\n  max-height: 100%;\n}\n\n.dov-shell .dov-table {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 13px;\n  line-height: 1.5;\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-table__caption {\n  caption-side: top;\n  padding: 10px 14px;\n  font-size: 11px;\n  color: var(--dov-ink-dim);\n  border-bottom: 1px solid var(--dov-line-soft);\n  text-align: left;\n}\n\n.dov-shell .dov-table__head {\n  background: var(--dov-panel-3);\n}\n\n.dov-shell .dov-table__th {\n  padding: 9px 12px;\n  font-size: 11px;\n  font-weight: 600;\n  color: var(--dov-ink-dim);\n  text-align: left;\n  white-space: nowrap;\n  border-bottom: 1px solid var(--dov-line-strong);\n  border-bottom-color: color-mix(in srgb, var(--dov-line-strong) 45%, transparent);\n}\n\n.dov-shell .dov-table__td {\n  padding: 9px 12px;\n  border-bottom: 1px solid var(--dov-line-soft);\n  vertical-align: middle;\n}\n\n.dov-shell .dov-table__row:last-child .dov-table__td {\n  border-bottom: none;\n}\n\n.dov-shell .dov-table__row:hover .dov-table__td {\n  background: var(--dov-accent-soft);\n}\n\n.dov-shell .dov-table__num {\n  font-family: var(--dov-font-mono), monospace;\n  text-align: right;\n  white-space: nowrap;\n  color: var(--dov-ink-dim);\n}"
+    }
+  ]
+}

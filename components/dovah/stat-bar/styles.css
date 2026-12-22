@@ -1,0 +1,193 @@
+/* ---------- DovahStatBar ---------- */
+.dov-shell .dov-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* frame — the engraved groove */
+.dov-shell .dov-stat__frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 5px,
+      rgba(0, 0, 0, 0.22) 5px,
+      rgba(0, 0, 0, 0.22) 10px
+    ),
+    rgba(0, 0, 0, 0.48);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.dov-shell .dov-stat--horizontal .dov-stat__frame {
+  flex: 1;
+  min-width: 60px;
+  height: 100%;
+}
+.dov-shell .dov-stat--vertical .dov-stat__frame {
+  width: 100%;
+  flex: 1;
+  min-height: 60px;
+}
+
+/* sizes */
+.dov-shell .dov-stat--sm {
+  height: 12px;
+  font-size: 10px;
+}
+.dov-shell .dov-stat--md {
+  height: 20px;
+  font-size: 11px;
+}
+.dov-shell .dov-stat--lg {
+  height: 30px;
+  font-size: 13px;
+}
+.dov-shell .dov-stat--vertical.dov-stat--sm {
+  width: 14px;
+  height: auto;
+}
+.dov-shell .dov-stat--vertical.dov-stat--md {
+  width: 22px;
+  height: auto;
+}
+.dov-shell .dov-stat--vertical.dov-stat--lg {
+  width: 32px;
+  height: auto;
+}
+
+/* fill */
+.dov-shell .dov-stat__fill {
+  position: absolute;
+  inset: 1px auto 1px 1px;
+  border-radius: 1px;
+  background: var(--dov-line-strong);
+  transition:
+    width 500ms var(--dov-ease),
+    height 500ms var(--dov-ease);
+}
+.dov-shell .dov-stat--vertical .dov-stat__fill {
+  inset: 1px 1px 1px auto;
+  left: 1px;
+  bottom: 1px;
+  top: auto;
+  width: calc(100% - 2px);
+}
+
+.dov-shell .dov-stat--health .dov-stat__fill {
+  background: linear-gradient(180deg, #d26a62, var(--dov-health) 55%, #77221f);
+  box-shadow: 0 0 10px rgba(176, 58, 54, 0.5);
+}
+.dov-shell .dov-stat--magicka .dov-stat__fill {
+  background: linear-gradient(180deg, #7699dd, var(--dov-magicka) 55%, #1d3a78);
+  box-shadow: 0 0 10px rgba(53, 102, 196, 0.5);
+}
+.dov-shell .dov-stat--stamina .dov-stat__fill {
+  background: linear-gradient(180deg, #70b978, var(--dov-stamina) 55%, #26592c);
+  box-shadow: 0 0 10px rgba(63, 148, 72, 0.5);
+}
+.dov-shell .dov-stat--gold .dov-stat__fill {
+  background: linear-gradient(180deg, #dcdcdc, var(--dov-accent) 55%, #4a4a4a);
+  box-shadow: 0 0 10px var(--dov-accent-glow);
+}
+.dov-shell .dov-stat--steel .dov-stat__fill {
+  background: linear-gradient(180deg, #d4d4d4, #9a9a9a 55%, #555);
+  box-shadow: 0 0 8px rgba(200, 200, 200, 0.35);
+}
+
+/* low state pulse */
+.dov-shell .dov-stat--low .dov-stat__fill {
+  animation: dov-pulse 1.1s ease-in-out infinite;
+}
+
+/* sheen */
+.dov-shell .dov-stat__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.4) 45%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 80%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: dov-sheen 3.4s var(--dov-ease) infinite;
+}
+
+/* vertical grooves along the fill (the carved texture) */
+.dov-shell .dov-stat__grooves {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 7px,
+    rgba(0, 0, 0, 0.25) 7px 8px
+  );
+  opacity: 0.5;
+}
+.dov-shell .dov-stat--vertical .dov-stat__grooves {
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 7px,
+    rgba(0, 0, 0, 0.25) 7px 8px
+  );
+}
+
+/* meta */
+.dov-shell .dov-stat__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.dov-shell .dov-stat__label {
+  font-size: 11px;
+  color: var(--dov-ink-dim);
+  letter-spacing: 0.14em;
+}
+.dov-shell .dov-stat__value {
+  font-family: var(--dov-font-mono), monospace;
+  font-size: 11px;
+  color: var(--dov-ink);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.dov-shell .dov-stat__max {
+  color: var(--dov-ink-faint);
+}
+.dov-shell .dov-stat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dov-ink-dim);
+  font-size: 13px;
+}
+
+/* vertical layout: meta sits under the bar */
+.dov-shell .dov-stat--vertical {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  height: auto;
+  width: auto;
+}
+.dov-shell .dov-stat--vertical .dov-stat__meta {
+  flex-direction: column;
+  gap: 2px;
+  align-items: stretch;
+}
+.dov-shell .dov-stat--vertical .dov-stat__label,
+.dov-shell .dov-stat--vertical .dov-stat__value {
+  text-align: center;
+  font-size: 9px;
+}

@@ -1,0 +1,106 @@
+/* ---------- DovahCompass ---------- */
+.dov-shell .dov-compass {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 26px;
+  overflow: hidden;
+}
+
+.dov-shell .dov-compass__track {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+}
+
+/* ticks */
+.dov-shell .dov-compass__tick {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--dov-line-strong);
+  opacity: 0.55;
+}
+.dov-shell .dov-compass__tick--major {
+  top: 5px;
+  bottom: 5px;
+  opacity: 0.9;
+}
+
+/* cardinals */
+.dov-shell .dov-compass__cardinal {
+  position: absolute;
+  top: 11px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dov-ink-dim);
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.dov-shell .dov-compass__cardinal--on {
+  color: var(--dov-accent);
+  text-shadow: 0 0 8px var(--dov-accent-glow);
+}
+
+/* markers */
+.dov-shell .dov-compass__marker {
+  position: absolute;
+  top: 27px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  line-height: 1;
+  color: var(--dov-ink-dim);
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.dov-shell .dov-compass__marker--city {
+  color: var(--dov-ink);
+  font-size: 12px;
+}
+.dov-shell .dov-compass__marker--quest {
+  color: var(--dov-accent);
+}
+.dov-shell .dov-compass__marker--dungeon {
+  color: #b5b5b5;
+}
+
+.dov-shell .dov-compass__marker--active {
+  color: var(--dov-accent);
+  font-size: 14px;
+  animation: dov-pulse 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px var(--dov-accent-glow));
+}
+
+/* center needle */
+.dov-shell .dov-compass__needle {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--dov-accent);
+  filter: drop-shadow(0 0 4px var(--dov-accent-glow));
+  pointer-events: none;
+}

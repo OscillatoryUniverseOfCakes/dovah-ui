@@ -1,0 +1,16 @@
+/* ---------- DovahLabel ---------- */
+.dov-shell .dov-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--dov-ink-dim);
+  cursor: default;
+  user-select: none;
+}
+
+.dov-shell .dov-label__mark {
+  color: var(--dov-accent);
+  font-size: 11px;
+  line-height: 1;
+}

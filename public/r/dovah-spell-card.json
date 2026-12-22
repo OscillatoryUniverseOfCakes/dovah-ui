@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-spell-card",
+  "type": "registry:ui",
+  "description": "Spell book cards: school, description, cost.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base",
+    "dovah-badge"
+  ],
+  "files": [
+    {
+      "path": "dovah/spell-card/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { DovahBadge, type DovahBadgeProps } from \"@/components/dovah/badge\";\n\nexport type DovahSchool = \"destruction\" | \"restoration\" | \"illusion\" | \"alteration\" | \"conjuration\";\n\nexport const SCHOOL_GLYPHS: Record<DovahSchool, string> = {\n  destruction: \"☄\",\n  restoration: \"✚\",\n  illusion: \"✦\",\n  alteration: \"◈\",\n  conjuration: \"⟢\",\n};\n\nexport interface DovahSpellCardProps {\n  name: string;\n  description?: string;\n  school?: DovahSchool;\n  level?: string; // \"Novice\" | \"Apprentice\" | \"Adept\" | \"Expert\" | \"Master\"\n  cost?: number;\n  glyph?: ReactNode;\n  className?: string;\n}\n\nconst LEVEL_TONE: Record<string, DovahBadgeProps[\"tone\"]> = {\n  Novice: \"steel\",\n  Apprentice: \"steel\",\n  Adept: \"steel\",\n  Expert: \"magicka\",\n  Master: \"health\",\n};\n\n/**\n * Spell-book card: school glyph, name, incantation, skill level and cost.\n *\n *   <DovahSpellCard\n *     name=\"Fire Storm\"\n *     school=\"destruction\"\n *     level=\"Master\"\n *     cost={997}\n *     description=\"A 125 point fiery explosion centred on the caster…\"\n *   />\n */\nexport function DovahSpellCard({\n  name,\n  description,\n  school,\n  level = \"Novice\",\n  cost,\n  glyph,\n  className,\n}: DovahSpellCardProps) {\n  return (\n    <div className={cn(\"dov-spell dov-panel dov-corners\", className)}>\n      <div className=\"dov-spell__head\">\n        <span className=\"dov-spell__glyph\" aria-hidden>\n          {glyph ?? (school ? SCHOOL_GLYPHS[school] : \"✶\")}\n        </span>\n        <h4 className=\"dov-spell__name dov-display dov-engrave\">{name}</h4>\n        <DovahBadge tone={LEVEL_TONE[level] ?? \"steel\"} className=\"dov-spell__level\">\n          {level}\n        </DovahBadge>\n      </div>\n      {description ? <p className=\"dov-spell__desc\">{description}</p> : null}\n      <div className=\"dov-spell__foot\">\n        <span className=\"dov-spell__school dov-caps\">{school ?? \"school\"}</span>\n        {cost !== undefined ? (\n          <span className=\"dov-spell__cost\">\n            <span className=\"dov-spell__cost-label dov-caps\">Cost</span>\n            <span className=\"dov-spell__cost-num dov-rune\">{cost}</span>\n          </span>\n        ) : null}\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/spell-card/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahSpellCard ---------- */\n.dov-shell .dov-spell {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 14px 16px;\n  min-width: 220px;\n  transition:\n    border-color 180ms var(--dov-ease),\n    box-shadow 180ms var(--dov-ease),\n    transform 180ms var(--dov-ease);\n}\n\n.dov-shell .dov-spell:hover {\n  border-color: var(--dov-line-strong);\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.05),\n    0 0 22px var(--dov-accent-glow),\n    0 10px 30px rgba(0, 0, 0, 0.5);\n  transform: translateY(-2px);\n}\n\n.dov-shell .dov-spell__head {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.dov-shell .dov-spell__glyph {\n  flex: none;\n  font-size: 17px;\n  color: var(--dov-accent);\n  text-shadow: 0 0 10px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-spell__name {\n  flex: 1;\n  margin: 0;\n  font-size: 14px;\n  letter-spacing: 0.12em;\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-spell__level {\n  transform: scale(0.9);\n  transform-origin: right center;\n}\n\n.dov-shell .dov-spell__desc {\n  margin: 0;\n  min-height: 40px;\n  font-size: 13px;\n  line-height: 1.55;\n  color: var(--dov-ink-dim);\n}\n\n.dov-shell .dov-spell__foot {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  padding-top: 9px;\n  border-top: 1px solid var(--dov-line-soft);\n}\n\n.dov-shell .dov-spell__school {\n  font-size: 10px;\n  letter-spacing: 0.2em;\n  color: var(--dov-ink-faint);\n}\n\n.dov-shell .dov-spell__cost {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 7px;\n}\n\n.dov-shell .dov-spell__cost-label {\n  font-size: 10px;\n  letter-spacing: 0.16em;\n  color: var(--dov-ink-faint);\n}\n\n.dov-shell .dov-spell__cost-num {\n  font-size: 15px;\n  font-weight: 700;\n  color: var(--dov-accent);\n  text-shadow: 0 0 8px var(--dov-accent-glow);\n}"
+    }
+  ]
+}

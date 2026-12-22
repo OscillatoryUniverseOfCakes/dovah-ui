@@ -1,0 +1,63 @@
+/* ---------- DovahSwitch ---------- */
+.dov-shell .dov-switch {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  flex: none;
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 55%),
+    rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition:
+    border-color 140ms var(--dov-ease),
+    box-shadow 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-switch[data-state="checked"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.32 * var(--dov-window-alpha, 1))), rgba(255, 255, 255, calc(0.12 * var(--dov-window-alpha, 1))));
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.35),
+    0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-switch__thumb {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, #f2f2f2, var(--dov-accent) 60%, #666666);
+  border: 1px solid #5c5c5c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 160ms var(--dov-ease);
+}
+.dov-shell .dov-switch[data-state="checked"] .dov-switch__thumb {
+  transform: translateX(18px);
+}
+.dov-shell .dov-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dov-shell .dov-switch__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dov-shell .dov-switch__row-label {
+  font-size: 13.5px;
+  color: var(--dov-ink);
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-kbd",
+  "type": "registry:ui",
+  "description": "Key-hint chips: [ENTER], [M] — the Skyrim footer language.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/kbd/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahKbdProps extends HTMLAttributes<HTMLElement> {\n  /** \"enter\" | \"tab\" | \"esc\" | \"shift\" free-form label rendered as-is */\n  children?: string;\n}\n\n/**\n * Key-hint chip — the Skyrim footer language: [ENTER] Toggle Active.\n *\n *   <DovahKbd>Enter</DovahKbd>\n *   <DovahKbd className=\"dov-kbd--wide\">Space</DovahKbd>\n */\nexport function DovahKbd({ className, children, ...props }: DovahKbdProps) {\n  return (\n    <kbd className={cn(\"dov-kbd\", className)} {...props}>\n      {children}\n    </kbd>\n  );\n}"
+    },
+    {
+      "path": "dovah/kbd/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahKbd ---------- */\n.dov-shell .dov-kbd {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 22px;\n  height: 20px;\n  padding: 0 7px;\n  font-family: var(--dov-font-cond), sans-serif;\n  font-size: 11px;\n  font-weight: 600;\n  letter-spacing: 0.06em;\n  text-transform: uppercase;\n  color: var(--dov-ink);\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 55%),\n    var(--dov-panel-3);\n  border: 1px solid var(--dov-line-strong);\n  border-bottom-width: 2px;\n  border-radius: 3px;\n  box-shadow:\n    inset 0 -4px 6px rgba(0, 0, 0, 0.35),\n    0 2px 3px rgba(0, 0, 0, 0.45);\n  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);\n  line-height: 1;\n}\n\n.dov-shell .dov-kbd--wide {\n  min-width: 34px;\n}"
+    }
+  ]
+}

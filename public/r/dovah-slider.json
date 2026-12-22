@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-slider",
+  "type": "registry:ui",
+  "description": "Knob sliders.",
+  "dependencies": [
+    "@radix-ui/react-slider"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/slider/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as SliderPrimitive from \"@radix-ui/react-slider\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahSlider = forwardRef<\n  ElementRef<typeof SliderPrimitive.Root>,\n  ComponentPropsWithoutRef<typeof SliderPrimitive.Root>\n>(({ className, ...props }, ref) => (\n  <SliderPrimitive.Root ref={ref} className={cn(\"dov-slider\", className)} {...props}>\n    <SliderPrimitive.Track className=\"dov-slider__track\">\n      <SliderPrimitive.Range className=\"dov-slider__range\" />\n    </SliderPrimitive.Track>\n    <SliderPrimitive.Thumb className=\"dov-slider__thumb\" aria-label=\"Value\" />\n  </SliderPrimitive.Root>\n));\nDovahSlider.displayName = \"DovahSlider\";\n\n/**\n * Knob slider.\n *\n *   <DovahSlider defaultValue={[40]} max={100} step={1} aria-label=\"Volume\" />\n */\nexport function DovahSliderWithValue({\n  defaultValue = [50],\n  max = 100,\n  step = 1,\n}: {\n  defaultValue?: number[];\n  max?: number;\n  step?: number;\n}) {\n  return (\n    <div className=\"dov-slider__wrap\" >\n      <DovahSlider defaultValue={defaultValue} max={max} step={step} />\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/slider/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahSlider ---------- */\n.dov-shell .dov-slider {\n  position: relative;\n  display: flex;\n  align-items: center;\n  width: 100%;\n  height: 18px;\n  touch-action: none;\n  user-select: none;\n}\n\n.dov-shell .dov-slider__track {\n  position: relative;\n  flex: 1;\n  height: 5px;\n  background:\n    repeating-linear-gradient(\n      90deg,\n      rgba(255, 255, 255, 0.02),\n      rgba(255, 255, 255, 0.02) 7px,\n      rgba(0, 0, 0, 0.25) 7px,\n      rgba(0, 0, 0, 0.25) 8px\n    ),\n    rgba(0, 0, 0, 0.4);\n  border: 1px solid var(--dov-line);\n  border-radius: 2px;\n  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);\n  overflow: hidden;\n}\n\n.dov-shell .dov-slider__range {\n  position: absolute;\n  inset: 0 auto 0 0;\n  height: 100%;\n  background: linear-gradient(180deg, #f2f2f2, #cfcfcf 55%, #757575);\n  box-shadow: 0 0 8px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-slider__thumb {\n  display: block;\n  width: 16px;\n  height: 16px;\n  border-radius: 50%;\n  background:\n    linear-gradient(180deg, #f2f2f2, var(--dov-accent) 55%, #666666);\n  border: 1px solid #5c5c5c;\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.4),\n    0 2px 5px rgba(0, 0, 0, 0.55);\n  outline: none;\n  cursor: grab;\n  transition: box-shadow 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-slider__thumb:hover {\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.4),\n    0 0 0 4px var(--dov-accent-soft),\n    0 2px 5px rgba(0, 0, 0, 0.55);\n}\n\n.dov-shell .dov-slider__thumb:active {\n  cursor: grabbing;\n}\n\n.dov-shell .dov-slider__thumb:focus-visible {\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.4),\n    0 0 0 2px var(--dov-accent),\n    0 0 12px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-slider:disabled .dov-slider__thumb {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n.dov-shell .dov-slider:disabled .dov-slider__range {\n  opacity: 0.5;\n}"
+    }
+  ]
+}

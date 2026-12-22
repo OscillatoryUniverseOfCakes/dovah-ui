@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-level-up",
+  "type": "registry:ui",
+  "description": "LEVEL UP — the flash overlay with radiating rays.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/level-up/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport { useEffect, useState, type CSSProperties } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahLevelUpProps {\n  open?: boolean;\n  /** Auto-hide after ms (0 = stays until closed via onClose). */\n  autoDismiss?: number;\n  onClose?: () => void;\n  className?: string;\n}\n\nconst RAYS = Array.from({ length: 12 });\n\n/**\n * The LEVEL UP flash: pale radial rays and the two words that end every dungeon.\n *\n *   <DovahLevelUp open autoDismiss={3200} />\n */\nexport function DovahLevelUp({ open = false, autoDismiss = 3200, onClose, className }: DovahLevelUpProps) {\n  const [gone, setGone] = useState(false);\n  const [visible, setVisible] = useState(open);\n  useEffect(() => {\n    if (open) {\n      setGone(false);\n      setVisible(true);\n      if (autoDismiss > 0) {\n        const t = setTimeout(() => {\n          setVisible(false);\n          onClose?.();\n        }, autoDismiss);\n        return () => clearTimeout(t);\n      }\n    } else {\n      setVisible(false);\n    }\n  }, [open, autoDismiss, onClose]);\n  if (!open || gone || !visible) return null;\n  return (\n    <div className={cn(\"dov-level\", className)} role=\"status\" aria-label=\"Level up\">\n      <div className=\"dov-level__rays\" aria-hidden>\n        {RAYS.map((_, i) => (\n          <span key={i} className=\"dov-level__ray\" style={{ \"--dov-ray\": i } as CSSProperties} />\n        ))}\n      </div>\n      <div className=\"dov-level__inner\">\n        <span className=\"dov-level__words dov-display dov-engrave\">Level Up</span>\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/level-up/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahLevelUp ---------- */\n.dov-shell .dov-level {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 180px;\n  overflow: hidden;\n  pointer-events: none;\n  animation: dov-fade 240ms var(--dov-ease);\n}\n\n/* rays */\n.dov-shell .dov-level__rays {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.dov-shell .dov-level__ray {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  width: 2px;\n  height: 210px;\n  background: linear-gradient(180deg, transparent, var(--dov-accent-glow) 45%, var(--dov-accent) 50%, var(--dov-accent-glow) 55%, transparent);\n  transform: rotate(calc(var(--dov-ray) * 30deg));\n  transform-origin: 50% 50%;\n  animation: dov-rays 2.4s var(--dov-ease) infinite;\n  animation-delay: calc(var(--dov-ray) * 0.08s);\n  opacity: 0;\n}\n\n/* words */\n.dov-shell .dov-level__inner {\n  position: relative;\n  z-index: 1;\n  display: flex;\n  align-items: center;\n  gap: 22px;\n  animation: dov-level-glow 2s ease-in-out infinite;\n}\n\n@keyframes dov-level-glow {\n  0%,\n  100% {\n    text-shadow: 0 0 18px var(--dov-accent-glow), 0 0 40px var(--dov-accent-glow);\n  }\n  50% {\n    text-shadow: 0 0 30px var(--dov-accent-glow), 0 0 70px var(--dov-accent-glow);\n  }\n}\n\n.dov-shell .dov-level__words {\n  font-size: 44px;\n  letter-spacing: 0.3em;\n  color: var(--dov-accent);\n  text-indent: 0.3em;\n}\n\n.dov-shell .dov-level__flourish {\n  font-size: 17px;\n  color: var(--dov-accent);\n  animation: dov-pulse 1.6s ease-in-out infinite;\n}"
+    }
+  ]
+}

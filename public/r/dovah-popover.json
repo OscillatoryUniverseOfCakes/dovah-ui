@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-popover",
+  "type": "registry:ui",
+  "description": "Lightweight floating panels.",
+  "dependencies": [
+    "@radix-ui/react-popover"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/popover/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as PopoverPrimitive from \"@radix-ui/react-popover\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useDovahPortal } from \"@/components/dovah/settings\";\n\nexport const DovahPopover = PopoverPrimitive.Root;\nexport const DovahPopoverTrigger = PopoverPrimitive.Trigger;\nexport const DovahPopoverClose = PopoverPrimitive.Close;\n\nexport const DovahPopoverContent = forwardRef<\n  ElementRef<typeof PopoverPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>\n>(({ className, sideOffset = 6, ...props }, ref) => {\n  const portal = useDovahPortal();\n  return (\n    <PopoverPrimitive.Portal container={portal}>\n      <PopoverPrimitive.Content\n        ref={ref}\n        sideOffset={sideOffset}\n        className={cn(\"dov-pop dov-panel\", className)}\n        {...props}\n      />\n    </PopoverPrimitive.Portal>\n  );\n});\nDovahPopoverContent.displayName = \"DovahPopoverContent\";\n\n/**\n * Lightweight floating panel.\n *\n *   <DovahPopover>\n *     <DovahPopoverTrigger asChild><DovahButton variant=\"outline\">Loot</DovahButton></DovahPopoverTrigger>\n *     <DovahPopoverContent className=\"dov-pop--sm\">3 Septim, a lockpick.</DovahPopoverContent>\n *   </DovahPopover>\n */\nexport function DovahPopoverHint({\n  label,\n  side = \"top\",\n  children,\n  className,\n}: {\n  label: string;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  children: React.ReactNode;\n  className?: string;\n}) {\n  return (\n    <DovahPopover>\n      <DovahPopoverTrigger asChild>{children}</DovahPopoverTrigger>\n      <DovahPopoverContent side={side} className={cn(\"dov-pop--sm\", className)}>\n        {label}\n      </DovahPopoverContent>\n    </DovahPopover>\n  );\n}"
+    },
+    {
+      "path": "dovah/popover/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahPopover ---------- */\n.dov-shell .dov-pop {\n  z-index: 60;\n  padding: 14px 16px;\n  font-size: 13.5px;\n  color: var(--dov-ink);\n  animation: dov-rise 160ms var(--dov-ease);\n}\n\n.dov-shell .dov-pop--sm {\n  padding: 10px 13px;\n  font-size: 13px;\n  color: var(--dov-ink-dim);\n  max-width: 260px;\n}"
+    }
+  ]
+}

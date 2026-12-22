@@ -1,0 +1,174 @@
+/* ---------- DovahSheet ---------- */
+.dov-shell .dov-sheet__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(3, 3, 3, 0.65);
+  backdrop-filter: blur(2px);
+  animation: dov-fade 200ms var(--dov-ease);
+}
+
+.dov-shell .dov-sheet {
+  position: fixed;
+  z-index: 52;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%),
+    var(--dov-panel-solid);
+  border: 1px solid var(--dov-line);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.dov-shell .dov-sheet--left {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: min(400px, calc(100vw - 32px));
+  border-left: none;
+  border-radius: 0 var(--dov-radius-lg) var(--dov-radius-lg) 0;
+  animation: dov-sheet-left 260ms var(--dov-ease);
+}
+.dov-shell .dov-sheet--right {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(400px, calc(100vw - 32px));
+  border-right: none;
+  border-radius: var(--dov-radius-lg) 0 0 var(--dov-radius-lg);
+  animation: dov-sheet-right 260ms var(--dov-ease);
+}
+.dov-shell .dov-sheet--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(50vh, 420px);
+  border-top: none;
+  border-radius: 0 0 var(--dov-radius-lg) var(--dov-radius-lg);
+  animation: dov-sheet-top 260ms var(--dov-ease);
+}
+.dov-shell .dov-sheet--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: min(50vh, 420px);
+  border-bottom: none;
+  border-radius: var(--dov-radius-lg) var(--dov-radius-lg) 0 0;
+  animation: dov-sheet-bottom 260ms var(--dov-ease);
+}
+
+@keyframes dov-sheet-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes dov-sheet-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes dov-sheet-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes dov-sheet-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.dov-shell .dov-sheet__grip {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--dov-line-strong);
+  opacity: 0.6;
+}
+
+.dov-shell .dov-sheet__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dov-ink-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    color 140ms var(--dov-ease),
+    border-color 140ms var(--dov-ease);
+}
+.dov-shell .dov-sheet__close:hover {
+  color: var(--dov-accent);
+  border-color: var(--dov-line);
+}
+
+.dov-shell .dov-sheet__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 44px 12px 18px;
+  border-bottom: 1px solid var(--dov-line);
+  position: relative;
+}
+.dov-shell .dov-sheet__header::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dov-line-strong) 20%, var(--dov-line-strong) 80%, transparent);
+  opacity: 0.3;
+}
+
+.dov-shell .dov-sheet__title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-sheet__desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dov-ink-dim);
+  font-style: italic;
+}
+
+.dov-shell .dov-sheet__body {
+  flex: 1;
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+.dov-shell .dov-sheet__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--dov-line);
+  background: rgba(0, 0, 0, calc(0.2 * var(--dov-window-alpha, 1)));
+}

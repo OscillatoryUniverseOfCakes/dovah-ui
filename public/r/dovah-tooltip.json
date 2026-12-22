@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-tooltip",
+  "type": "registry:ui",
+  "description": "Hover hints in a dark engraved panel.",
+  "dependencies": [
+    "@radix-ui/react-tooltip"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/tooltip/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as TooltipPrimitive from \"@radix-ui/react-tooltip\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useDovahPortal } from \"@/components/dovah/settings\";\n\nexport const DovahTooltipProvider = TooltipPrimitive.Provider;\nexport const DovahTooltip = TooltipPrimitive.Root;\nexport const DovahTooltipTrigger = TooltipPrimitive.Trigger;\n\nexport const DovahTooltipContent = forwardRef<\n  ElementRef<typeof TooltipPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>\n>(({ className, sideOffset = 6, children, ...props }, ref) => {\n  const portal = useDovahPortal();\n  return (\n    <TooltipPrimitive.Portal container={portal}>\n      <TooltipPrimitive.Content\n        ref={ref}\n        sideOffset={sideOffset}\n        className={cn(\"dov-tip\", className)}\n        {...props}\n      >\n        {children}\n        <TooltipPrimitive.Arrow className=\"dov-tip__arrow\" />\n      </TooltipPrimitive.Content>\n    </TooltipPrimitive.Portal>\n  );\n});\nDovahTooltipContent.displayName = \"DovahTooltipContent\";\n\n/**\n * Hover hint in a dark engraved panel.\n *\n *   <DovahTooltipProvider>\n *     <DovahTooltip>\n *       <DovahTooltipTrigger asChild>\n *         <DovahButton variant=\"ghost\">?</DovahButton>\n *       </DovahTooltipTrigger>\n *       <DovahTooltipContent>Health regenerates slowly.</DovahTooltipContent>\n *     </DovahTooltip>\n *   </DovahTooltipProvider>\n */\nexport function DovahTooltipHint({\n  label,\n  children,\n}: {\n  label: string;\n  children: React.ReactNode;\n}) {\n  return (\n    <DovahTooltip>\n      <DovahTooltipTrigger asChild>{children}</DovahTooltipTrigger>\n      <DovahTooltipContent>{label}</DovahTooltipContent>\n    </DovahTooltip>\n  );\n}"
+    },
+    {
+      "path": "dovah/tooltip/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahTooltip ---------- */\n.dov-shell .dov-tip {\n  z-index: 70;\n  max-width: 260px;\n  padding: 7px 11px;\n  font-family: var(--dov-font-serif), Georgia, serif;\n  font-size: 12.5px;\n  line-height: 1.45;\n  color: var(--dov-ink);\n  background: var(--dov-panel-3);\n  border: 1px solid var(--dov-line-strong);\n  border-radius: 2px;\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, 0.05),\n    0 8px 22px rgba(0, 0, 0, 0.55);\n  animation: dov-fade 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-tip__arrow {\n  fill: var(--dov-panel-3);\n  stroke: var(--dov-line-strong);\n  stroke-width: 1px;\n}"
+    }
+  ]
+}

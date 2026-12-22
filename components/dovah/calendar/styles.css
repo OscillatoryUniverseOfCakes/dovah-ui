@@ -1,0 +1,9 @@
+/* ---------- TamrielDate (calendar) ---------- */
+.dov-shell .dov-date {
+  font-family: var(--dov-font-cond), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dov-ink-dim);
+  white-space: nowrap;
+}

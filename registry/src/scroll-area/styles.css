@@ -1,0 +1,56 @@
+/* ---------- DovahScrollArea ---------- */
+.dov-shell .dov-scroll {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.dov-shell .dov-scroll__viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.dov-shell .dov-scroll__bar {
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  background: rgba(0, 0, 0, calc(0.3 * var(--dov-window-alpha, 1)));
+  transition:
+    background-color 160ms var(--dov-ease),
+    opacity 160ms var(--dov-ease);
+}
+.dov-shell .dov-scroll__bar:hover {
+  background: rgba(0, 0, 0, calc(0.5 * var(--dov-window-alpha, 1)));
+}
+
+.dov-shell .dov-scroll__bar--v {
+  width: 9px;
+  padding: 2px 0;
+  border-left: 1px solid var(--dov-line-soft);
+}
+.dov-shell .dov-scroll__bar--h {
+  height: 9px;
+  padding: 0 2px;
+  border-top: 1px solid var(--dov-line-soft);
+}
+
+.dov-shell .dov-scroll__thumb {
+  position: relative;
+  flex: 1;
+  background: var(--dov-line-strong);
+  border-radius: 2px;
+}
+.dov-shell .dov-scroll__thumb::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 1px;
+}
+.dov-shell .dov-scroll__thumb:hover {
+  background: var(--dov-accent);
+}
+
+.dov-shell .dov-scroll__corner {
+  background: var(--dov-bg);
+}

@@ -1,0 +1,59 @@
+/* ---------- DovahTable ---------- */
+.dov-shell .dov-table__wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+.dov-shell .dov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-table__caption {
+  caption-side: top;
+  padding: 10px 14px;
+  font-size: 11px;
+  color: var(--dov-ink-dim);
+  border-bottom: 1px solid var(--dov-line-soft);
+  text-align: left;
+}
+
+.dov-shell .dov-table__head {
+  background: var(--dov-panel-3);
+}
+
+.dov-shell .dov-table__th {
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dov-ink-dim);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--dov-line-strong);
+  border-bottom-color: color-mix(in srgb, var(--dov-line-strong) 45%, transparent);
+}
+
+.dov-shell .dov-table__td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--dov-line-soft);
+  vertical-align: middle;
+}
+
+.dov-shell .dov-table__row:last-child .dov-table__td {
+  border-bottom: none;
+}
+
+.dov-shell .dov-table__row:hover .dov-table__td {
+  background: var(--dov-accent-soft);
+}
+
+.dov-shell .dov-table__num {
+  font-family: var(--dov-font-mono), monospace;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--dov-ink-dim);
+}

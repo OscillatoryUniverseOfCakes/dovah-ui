@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-progress",
+  "type": "registry:ui",
+  "description": "Thin engraved progress track in any tone.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/progress/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { forwardRef, type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahProgressProps extends HTMLAttributes<HTMLDivElement> {\n  value?: number; // 0..100\n  tone?: \"default\" | \"health\" | \"magicka\" | \"stamina\" | \"gold\";\n  showValue?: boolean;\n  indeterminate?: boolean;\n}\n\n/**\n * Engraved progress track in any tone.\n *\n *   <DovahProgress value={62} tone=\"magicka\" showValue />\n */\nexport const DovahProgress = forwardRef<HTMLDivElement, DovahProgressProps>(\n  ({ className, value = 0, tone = \"default\", showValue = false, indeterminate = false, ...props }, ref) => (\n    <div\n      ref={ref}\n      role=\"progressbar\"\n      aria-valuemin={0}\n      aria-valuemax={100}\n      aria-valuenow={indeterminate ? undefined : Math.round(value)}\n      className={cn(\"dov-progress\", `dov-progress--${tone}`, className)}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"dov-progress__fill\",\n          indeterminate && \"dov-progress__fill--indeterminate\"\n        )}\n        style={indeterminate ? undefined : { width: `${Math.min(100, Math.max(0, value))}%` }}\n      >\n        <span className=\"dov-progress__sheen\" aria-hidden />\n      </div>\n      {showValue && !indeterminate ? (\n        <span className=\"dov-progress__value\">{Math.round(value)}</span>\n      ) : null}\n    </div>\n  )\n);\nDovahProgress.displayName = \"DovahProgress\";"
+    },
+    {
+      "path": "dovah/progress/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahProgress ---------- */\n.dov-shell .dov-progress {\n  position: relative;\n  height: 12px;\n  overflow: hidden;\n  background:\n    repeating-linear-gradient(\n      -45deg,\n      rgba(255, 255, 255, 0.015),\n      rgba(255, 255, 255, 0.015) 6px,\n      rgba(0, 0, 0, 0.15) 6px,\n      rgba(0, 0, 0, 0.15) 12px\n    ),\n    rgba(0, 0, 0, 0.38);\n  border: 1px solid var(--dov-line);\n  border-radius: 2px;\n  box-shadow:\n    inset 0 2px 5px rgba(0, 0, 0, 0.55),\n    inset 0 -1px 0 rgba(255, 255, 255, 0.04);\n}\n\n.dov-shell .dov-progress__fill {\n  position: absolute;\n  inset: 1px auto 1px 1px;\n  overflow: hidden;\n  background: var(--dov-line-strong);\n  border-radius: 1px;\n  transition: width 480ms var(--dov-ease);\n}\n\n.dov-shell .dov-progress__fill--indeterminate {\n  width: 40% !important;\n  animation: dov-indeterminate 1.4s var(--dov-ease) infinite;\n}\n\n@keyframes dov-indeterminate {\n  0% {\n    left: -40%;\n  }\n  100% {\n    left: 100%;\n  }\n}\n\n.dov-shell .dov-progress--health .dov-progress__fill {\n  background: linear-gradient(180deg, #d06a62, var(--dov-health) 55%, #7e2523);\n}\n.dov-shell .dov-progress--magicka .dov-progress__fill {\n  background: linear-gradient(180deg, #7195dd, var(--dov-magicka) 55%, #223e7c);\n}\n.dov-shell .dov-progress--stamina .dov-progress__fill {\n  background: linear-gradient(180deg, #6db576, var(--dov-stamina) 55%, #2a5d31);\n}\n.dov-shell .dov-progress--gold .dov-progress__fill {\n  background: linear-gradient(180deg, #f2f2f2, #cfcfcf 55%, #757575);\n}\n\n/* moving light sheen over the fill */\n.dov-shell .dov-progress__sheen {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(\n    100deg,\n    transparent 20%,\n    rgba(255, 255, 255, 0.38) 45%,\n    rgba(255, 255, 255, 0.1) 55%,\n    transparent 80%\n  );\n  transform: translateX(-120%) skewX(-18deg);\n  animation: dov-sheen 3.2s var(--dov-ease) infinite;\n}\n\n.dov-shell .dov-progress__value {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-family: var(--dov-font-mono), monospace;\n  font-size: 10px;\n  color: #fff;\n  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);\n  pointer-events: none;\n}"
+    }
+  ]
+}

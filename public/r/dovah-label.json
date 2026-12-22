@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-label",
+  "type": "registry:ui",
+  "description": "Condensed caps label with an optional glyph mark.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/label/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { forwardRef, type LabelHTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahLabelProps extends LabelHTMLAttributes<HTMLLabelElement> {\n  /** Decorative glyph before the text, e.g. \"✧\" */\n  mark?: string;\n}\n\n/**\n * Condensed caps label.\n *\n *   <DovahLabel mark=\"✦\">Player Name</DovahLabel>\n */\nexport const DovahLabel = forwardRef<HTMLLabelElement, DovahLabelProps>(\n  ({ className, mark, children, ...props }, ref) => (\n    <label\n      ref={ref}\n      className={cn(\"dov-label dov-caps dov-engrave\", className)}\n      {...props}\n    >\n      {mark ? <span className=\"dov-label__mark\" aria-hidden>{mark}</span> : null}\n      {children}\n    </label>\n  )\n);\nDovahLabel.displayName = \"DovahLabel\";"
+    },
+    {
+      "path": "dovah/label/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahLabel ---------- */\n.dov-shell .dov-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 7px;\n  font-size: 12px;\n  color: var(--dov-ink-dim);\n  cursor: default;\n  user-select: none;\n}\n\n.dov-shell .dov-label__mark {\n  color: var(--dov-accent);\n  font-size: 11px;\n  line-height: 1;\n}"
+    }
+  ]
+}

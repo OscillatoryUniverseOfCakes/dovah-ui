@@ -1,0 +1,56 @@
+/* ---------- DovahCard ---------- */
+.dov-shell .dov-card {
+  padding: 0;
+  overflow: hidden;
+}
+.dov-shell .dov-card--inset {
+  background: var(--dov-panel-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.dov-shell .dov-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--dov-line-soft);
+  position: relative;
+}
+.dov-shell .dov-card__header::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dov-line-strong) 20%, var(--dov-line-strong) 80%, transparent);
+  opacity: 0.35;
+}
+
+.dov-shell .dov-card__title {
+  margin: 0;
+  font-size: 15px;
+  color: var(--dov-ink);
+  letter-spacing: 0.1em;
+}
+
+.dov-shell .dov-card__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dov-ink-dim);
+  font-style: italic;
+}
+
+.dov-shell .dov-card__content {
+  padding: 16px 18px;
+}
+
+.dov-shell .dov-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--dov-line-soft);
+  background: rgba(0, 0, 0, calc(0.18 * var(--dov-window-alpha, 1)));
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-attribute-cluster",
+  "type": "registry:ui",
+  "description": "The HUD cluster: three bars and a level seal.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base",
+    "dovah-stat-bar"
+  ],
+  "files": [
+    {
+      "path": "dovah/attribute-cluster/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { DovahStatBar, type DovahStatSize } from \"@/components/dovah/stat-bar\";\n\nexport interface DovahAttributeClusterProps {\n  health?: { value: number; max?: number; icon?: ReactNode };\n  magicka?: { value: number; max?: number; icon?: ReactNode };\n  stamina?: { value: number; max?: number; icon?: ReactNode };\n  level?: number;\n  gold?: number;\n  size?: DovahStatSize;\n  className?: string;\n}\n\n/**\n * The HUD attribute cluster: Health, Magicka, Stamina with the level seal\n * and a gold count — the whole bottom-left corner of Skyrim.\n *\n *   <DovahAttributeCluster\n *     health={{ value: 74 }} magicka={{ value: 38 }} stamina={{ value: 55 }}\n *     level={45} gold={2380}\n *   />\n */\nexport function DovahAttributeCluster({\n  health,\n  magicka,\n  stamina,\n  level,\n  gold,\n  size = \"md\",\n  className,\n}: DovahAttributeClusterProps) {\n  return (\n    <div className={cn(\"dov-cluster dov-panel\", className)}>\n      <div className=\"dov-cluster__bars\">\n        {health ? (\n          <DovahStatBar tone=\"health\" value={health.value} max={health.max ?? 100} size={size} label={health.icon ? undefined : \"Health\"} icon={health.icon} lowAt={25} />\n        ) : null}\n        {magicka ? (\n          <DovahStatBar tone=\"magicka\" value={magicka.value} max={magicka.max ?? 100} size={size} label={magicka.icon ? undefined : \"Magicka\"} icon={magicka.icon} lowAt={15} />\n        ) : null}\n        {stamina ? (\n          <DovahStatBar tone=\"stamina\" value={stamina.value} max={stamina.max ?? 100} size={size} label={stamina.icon ? undefined : \"Stamina\"} icon={stamina.icon} lowAt={15} />\n        ) : null}\n      </div>\n      <div className=\"dov-cluster__side\">\n        {level !== undefined ? (\n          <div className=\"dov-cluster__level\" title={`Level ${level}`}>\n            <span className=\"dov-cluster__level-num dov-rune\">{level}</span>\n            <span className=\"dov-cluster__level-cap dov-caps\">Lvl</span>\n          </div>\n        ) : null}\n        {gold !== undefined ? (\n          <div className=\"dov-cluster__gold\" aria-label={`${gold} gold`}>\n            <span className=\"dov-cluster__gold-rune dov-rune\" aria-hidden>✦</span>\n            <span className=\"dov-cluster__gold-num dov-rune\">\n              {gold.toLocaleString(\"en-US\")}\n            </span>\n          </div>\n        ) : null}\n      </div>\n    </div>\n  );\n}"
+    },
+    {
+      "path": "dovah/attribute-cluster/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahAttributeCluster ---------- */\n.dov-shell .dov-cluster {\n  display: inline-flex;\n  align-items: center;\n  gap: 16px;\n  padding: 12px 16px;\n}\n\n.dov-shell .dov-cluster__bars {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 220px;\n}\n\n.dov-shell .dov-cluster__side {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  padding-left: 14px;\n  border-left: 1px solid var(--dov-line);\n}\n\n/* level seal */\n.dov-shell .dov-cluster__level {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  width: 46px;\n  height: 46px;\n  border-radius: 50%;\n  background:\n    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.08), transparent 55%),\n    var(--dov-panel-2);\n  border: 1px solid var(--dov-line-strong);\n  box-shadow:\n    inset 0 2px 5px rgba(0, 0, 0, 0.55),\n    0 0 10px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-cluster__level-num {\n  font-size: 19px;\n  font-weight: 700;\n  line-height: 1;\n  color: var(--dov-accent);\n  text-shadow: 0 0 8px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-cluster__level-cap {\n  font-size: 8px;\n  letter-spacing: 0.2em;\n  color: var(--dov-ink-faint);\n  margin-top: 2px;\n}\n\n/* gold count */\n.dov-shell .dov-cluster__gold {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.dov-shell .dov-cluster__gold-rune {\n  font-size: 11px;\n  color: var(--dov-accent);\n  text-shadow: 0 0 8px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-cluster__gold-num {\n  font-size: 12px;\n  letter-spacing: 0.04em;\n  color: var(--dov-ink-dim);\n}"
+    }
+  ]
+}

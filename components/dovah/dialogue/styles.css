@@ -1,0 +1,55 @@
+/* ---------- DovahDialogue ---------- */
+.dov-shell .dov-dialogue {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  max-width: 640px;
+  cursor: pointer;
+  animation: dov-rise 240ms var(--dov-ease);
+}
+
+.dov-shell .dov-dialogue__flourish {
+  flex: none;
+  margin-top: 4px;
+  color: var(--dov-accent);
+  font-size: 12px;
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-dialogue__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dov-shell .dov-dialogue__name {
+  font-size: 12px;
+  color: var(--dov-accent);
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+  letter-spacing: 0.22em;
+}
+
+.dov-shell .dov-dialogue__line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dov-ink);
+  animation: dov-fade 200ms var(--dov-ease);
+}
+
+.dov-shell .dov-dialogue__hint {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-end;
+}
+
+.dov-shell .dov-dialogue__hint-text {
+  font-size: 10px;
+  color: var(--dov-ink-faint);
+  letter-spacing: 0.14em;
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-skeleton",
+  "type": "registry:ui",
+  "description": "Stone-shimmer placeholders for loading content.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/skeleton/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahSkeletonProps extends HTMLAttributes<HTMLDivElement> {\n  /** \"line\" (text row) | \"text\" (short line) | \"panel\" (card block) */\n  variant?: \"line\" | \"text\" | \"panel\";\n}\n\n/**\n * Stone-shimmer placeholder.\n *\n *   <DovahSkeleton variant=\"line\" style={{ width: 220 }} />\n *   <DovahSkeleton variant=\"panel\" style={{ height: 120 }} />\n */\nexport function DovahSkeleton({ className, variant = \"line\", ...props }: DovahSkeletonProps) {\n  return (\n    <div\n      aria-hidden\n      className={cn(\"dov-skeleton\", `dov-skeleton--${variant}`, className)}\n      {...props}\n    />\n  );\n}"
+    },
+    {
+      "path": "dovah/skeleton/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahSkeleton ---------- */\n.dov-shell .dov-skeleton {\n  position: relative;\n  overflow: hidden;\n  background:\n    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.035), transparent),\n    var(--dov-panel-2);\n  border: 1px solid var(--dov-line);\n  border-radius: 3px;\n}\n\n.dov-shell .dov-skeleton::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(\n    100deg,\n    transparent 30%,\n    rgba(255, 255, 255, 0.06) 50%,\n    transparent 70%\n  );\n  background-size: 200% 100%;\n  animation: dov-shimmer 2.2s linear infinite;\n}\n\n.dov-shell .dov-skeleton--line {\n  height: 13px;\n}\n.dov-shell .dov-skeleton--text {\n  height: 11px;\n  width: 40%;\n}\n.dov-shell .dov-skeleton--panel {\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 42%),\n    var(--dov-panel);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);\n}"
+    }
+  ]
+}

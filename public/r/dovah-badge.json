@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-badge",
+  "type": "registry:ui",
+  "description": "Caps-lock status chips: steel, health, magicka, stamina.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/badge/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype DovahBadgeTone =\n  | \"gold\"\n  | \"steel\"\n  | \"health\"\n  | \"magicka\"\n  | \"stamina\"\n  | \"muted\"\n  | \"outline\";\n\nexport interface DovahBadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  tone?: DovahBadgeTone;\n}\n\n/**\n * Caps-lock status chip with chamfered corners.\n *\n *   <DovahBadge tone=\"gold\">Quest Updated</DovahBadge>\n *   <DovahBadge tone=\"health\">Crippling Poison</DovahBadge>\n */\nexport function DovahBadge({ className, tone = \"gold\", ...props }: DovahBadgeProps) {\n  return (\n    <span\n      className={cn(\"dov-badge\", `dov-badge--${tone}`, className)}\n      {...props}\n    />\n  );\n}"
+    },
+    {
+      "path": "dovah/badge/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahBadge ---------- */\n.dov-shell .dov-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-family: var(--dov-font-cond), sans-serif;\n  font-weight: 500;\n  text-transform: uppercase;\n  letter-spacing: 0.14em;\n  font-size: 11px;\n  line-height: 1;\n  padding: 5px 10px;\n  color: var(--dov-ink-dim);\n  background: var(--dov-panel-2);\n  border: 1px solid var(--dov-line);\n  clip-path: polygon(\n    5px 0,\n    100% 0,\n    100% calc(100% - 5px),\n    calc(100% - 5px) 100%,\n    0 100%,\n    0 5px\n  );\n}\n\n.dov-shell .dov-badge--gold {\n  color: #e0e0e0;\n  border-color: rgba(255, 255, 255, 0.5);\n  background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.18 * var(--dov-window-alpha, 1))), rgba(255, 255, 255, calc(0.06 * var(--dov-window-alpha, 1))));\n  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);\n}\n\n.dov-shell .dov-badge--steel {\n  color: var(--dov-ink);\n  border-color: var(--dov-line-strong);\n  background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.05 * var(--dov-window-alpha, 1))), transparent);\n}\n\n.dov-shell .dov-badge--health {\n  color: #f0b3ae;\n  border-color: rgba(176, 58, 54, 0.6);\n  background: var(--dov-health-soft);\n}\n\n.dov-shell .dov-badge--magicka {\n  color: #b7ccf0;\n  border-color: rgba(53, 102, 196, 0.6);\n  background: var(--dov-magicka-soft);\n}\n\n.dov-shell .dov-badge--stamina {\n  color: #b4dcb9;\n  border-color: rgba(63, 148, 72, 0.6);\n  background: var(--dov-stamina-soft);\n}\n\n.dov-shell .dov-badge--muted {\n  color: var(--dov-ink-faint);\n  border-color: var(--dov-line);\n  background: transparent;\n}\n\n.dov-shell .dov-badge--outline {\n  color: var(--dov-ink-dim);\n  border-color: var(--dov-line-strong);\n  background: transparent;\n}"
+    }
+  ]
+}

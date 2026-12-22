@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-radio-group",
+  "type": "registry:ui",
+  "description": "Circle-seal radio options.",
+  "dependencies": [
+    "@radix-ui/react-radio-group"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/radio-group/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as RadioPrimitive from \"@radix-ui/react-radio-group\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahRadioGroup = RadioPrimitive.Root;\n\nexport const DovahRadioItem = forwardRef<\n  ElementRef<typeof RadioPrimitive.Item>,\n  ComponentPropsWithoutRef<typeof RadioPrimitive.Item>\n>(({ className, ...props }, ref) => (\n  <RadioPrimitive.Item ref={ref} className={cn(\"dov-radio\", className)} {...props}>\n    <RadioPrimitive.Indicator className=\"dov-radio__dot\" />\n  </RadioPrimitive.Item>\n));\nDovahRadioItem.displayName = \"DovahRadioItem\";\n\n/**\n * Circle-seal radio options.\n *\n *   <DovahRadioGroup defaultValue=\"warrior\">\n *     <label className=\"dov-radio__row\">\n *       <DovahRadioItem value=\"warrior\" id=\"r-warrior\" />\n *       <span>Warrior</span>\n *     </label>\n *   </DovahRadioGroup>\n */\nexport function DovahRadioRow({\n  id,\n  value,\n  children,\n}: {\n  id: string;\n  value: string;\n  children: ReactNode;\n}) {\n  return (\n    <label className=\"dov-radio__row\" htmlFor={id}>\n      <DovahRadioItem value={value} id={id} />\n      <span>{children}</span>\n    </label>\n  );\n}"
+    },
+    {
+      "path": "dovah/radio-group/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahRadio ---------- */\n.dov-shell .dov-radio {\n  width: 17px;\n  height: 17px;\n  flex: none;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 60%),\n    rgba(0, 0, 0, 0.4);\n  border: 1px solid var(--dov-line-strong);\n  border-radius: 50%;\n  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);\n  cursor: pointer;\n  transition:\n    border-color 140ms var(--dov-ease),\n    box-shadow 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-radio:hover {\n  border-color: var(--dov-accent);\n  box-shadow:\n    inset 0 2px 4px rgba(0, 0, 0, 0.45),\n    0 0 8px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-radio[data-state=\"checked\"] {\n  border-color: var(--dov-accent);\n  box-shadow:\n    inset 0 2px 4px rgba(0, 0, 0, 0.3),\n    0 0 8px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-radio__dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--dov-accent);\n  box-shadow: 0 0 6px var(--dov-accent-glow);\n}\n\n.dov-shell .dov-radio__row {\n  display: inline-flex;\n  align-items: center;\n  gap: 9px;\n  cursor: pointer;\n  user-select: none;\n  font-size: 13.5px;\n  color: var(--dov-ink);\n}"
+    }
+  ]
+}

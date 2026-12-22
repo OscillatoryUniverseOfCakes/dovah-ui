@@ -1,0 +1,79 @@
+/* ---------- DovahSettingsRow ---------- */
+.dov-shell .dov-srow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  transition:
+    background-color 140ms var(--dov-ease),
+    border-color 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-srow:hover {
+  background: var(--dov-accent-soft);
+  border-color: var(--dov-line);
+}
+
+.dov-shell .dov-srow__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dov-shell .dov-srow__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-srow__mark {
+  font-size: 11px;
+  color: var(--dov-accent);
+}
+
+.dov-shell .dov-srow__hint {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--dov-ink-faint);
+}
+
+.dov-shell .dov-srow__side {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.dov-shell .dov-srow__value {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--dov-ink-dim);
+  white-space: nowrap;
+}
+
+.dov-shell .dov-srow__control {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dov-shell .dov-srow__section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px 8px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--dov-ink-faint);
+  border-bottom: 1px solid var(--dov-line-soft);
+}
+
+.dov-shell .dov-srow__section-mark {
+  color: var(--dov-accent);
+  font-size: 9px;
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-card",
+  "type": "registry:ui",
+  "description": "Stone panels with filigree frame: header, title, description, content, footer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/card/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nimport { type HTMLAttributes } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DovahCardProps extends HTMLAttributes<HTMLDivElement> {\n  /** Double hairline frame: \"filigree\" | none (default) */\n  variant?: \"default\" | \"filigree\" | \"inset\";\n}\n\n/**\n * Stone panel with ornamental corners.\n *\n *   <DovahCard>\n *     <DovahCardHeader>\n *       <DovahCardTitle>College of Winterhold</DovahCardTitle>\n *       <DovahCardDescription>Inscription of the College</DovahCardDescription>\n *     </DovahCardHeader>\n *     <DovahCardContent>…</DovahCardContent>\n *     <DovahCardFooter><DovahButton>Enter</DovahButton></DovahCardFooter>\n *   </DovahCard>\n */\nexport function DovahCard({ className, variant = \"default\", ...props }: DovahCardProps) {\n  return (\n    <div\n      className={cn(\n        \"dov-card dov-panel dov-corners\",\n        variant === \"filigree\" && \"dov-filigree\",\n        variant === \"inset\" && \"dov-card--inset\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function DovahCardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"dov-card__header\", className)} {...props} />;\n}\n\nexport function DovahCardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {\n  return <h3 className={cn(\"dov-card__title dov-display dov-engrave\", className)} {...props} />;\n}\n\nexport function DovahCardDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {\n  return <p className={cn(\"dov-card__desc\", className)} {...props} />;\n}\n\nexport function DovahCardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"dov-card__content\", className)} {...props} />;\n}\n\nexport function DovahCardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {\n  return <div className={cn(\"dov-card__footer\", className)} {...props} />;\n}"
+    },
+    {
+      "path": "dovah/card/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahCard ---------- */\n.dov-shell .dov-card {\n  padding: 0;\n  overflow: hidden;\n}\n.dov-shell .dov-card--inset {\n  background: var(--dov-panel-2);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);\n}\n\n.dov-shell .dov-card__header {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: 16px 18px 12px;\n  border-bottom: 1px solid var(--dov-line-soft);\n  position: relative;\n}\n.dov-shell .dov-card__header::after {\n  content: \"\";\n  position: absolute;\n  left: 18px;\n  right: 18px;\n  bottom: -2px;\n  height: 1px;\n  background: linear-gradient(90deg, transparent, var(--dov-line-strong) 20%, var(--dov-line-strong) 80%, transparent);\n  opacity: 0.35;\n}\n\n.dov-shell .dov-card__title {\n  margin: 0;\n  font-size: 15px;\n  color: var(--dov-ink);\n  letter-spacing: 0.1em;\n}\n\n.dov-shell .dov-card__desc {\n  margin: 0;\n  font-size: 13px;\n  color: var(--dov-ink-dim);\n  font-style: italic;\n}\n\n.dov-shell .dov-card__content {\n  padding: 16px 18px;\n}\n\n.dov-shell .dov-card__footer {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 10px;\n  padding: 12px 18px;\n  border-top: 1px solid var(--dov-line-soft);\n  background: rgba(0, 0, 0, calc(0.18 * var(--dov-window-alpha, 1)));\n}"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+/* ---------- DovahGameMessage ---------- */
+.dov-shell .dov-msg-feed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dov-shell .dov-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 320px;
+  padding: 10px 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 55%),
+    var(--dov-panel);
+  border: 1px solid var(--dov-line);
+  border-left: 3px solid var(--dov-accent);
+  border-radius: var(--dov-radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 8px 20px rgba(0, 0, 0, 0.4);
+  animation: dov-rise 260ms var(--dov-ease);
+}
+
+.dov-shell .dov-msg__glyph {
+  flex: none;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--dov-accent);
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-msg__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dov-shell .dov-msg__title {
+  font-size: 12px;
+  color: var(--dov-ink);
+  letter-spacing: 0.16em;
+}
+
+.dov-shell .dov-msg__text {
+  font-size: 12.5px;
+  color: var(--dov-ink-dim);
+}
+
+.dov-shell .dov-msg--level {
+  border-left-color: var(--dov-magicka);
+}
+.dov-shell .dov-msg--level .dov-msg__glyph {
+  color: var(--dov-magicka);
+  text-shadow: 0 0 10px rgba(53, 102, 196, 0.5);
+}
+
+.dov-shell .dov-msg--danger {
+  border-left-color: var(--dov-health);
+}
+.dov-shell .dov-msg--danger .dov-msg__glyph {
+  color: var(--dov-health);
+  text-shadow: 0 0 10px rgba(176, 58, 54, 0.5);
+}
+
+.dov-shell .dov-msg--gold {
+  border-left-color: var(--dov-accent);
+}
+.dov-shell .dov-msg--common {
+  border-left-color: var(--dov-line-strong);
+}
+.dov-shell .dov-msg--common .dov-msg__glyph {
+  color: var(--dov-ink-dim);
+}

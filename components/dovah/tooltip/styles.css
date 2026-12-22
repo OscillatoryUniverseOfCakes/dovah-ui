@@ -1,0 +1,23 @@
+/* ---------- DovahTooltip ---------- */
+.dov-shell .dov-tip {
+  z-index: 70;
+  max-width: 260px;
+  padding: 7px 11px;
+  font-family: var(--dov-font-serif), Georgia, serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--dov-ink);
+  background: var(--dov-panel-3);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 22px rgba(0, 0, 0, 0.55);
+  animation: dov-fade 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-tip__arrow {
+  fill: var(--dov-panel-3);
+  stroke: var(--dov-line-strong);
+  stroke-width: 1px;
+}

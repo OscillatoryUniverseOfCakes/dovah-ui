@@ -1,0 +1,51 @@
+/* ---------- DovahRadio ---------- */
+.dov-shell .dov-radio {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 60%),
+    rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition:
+    border-color 140ms var(--dov-ease),
+    box-shadow 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-radio:hover {
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 0 8px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-radio[data-state="checked"] {
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 8px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-radio__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dov-accent);
+  box-shadow: 0 0 6px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-radio__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13.5px;
+  color: var(--dov-ink);
+}

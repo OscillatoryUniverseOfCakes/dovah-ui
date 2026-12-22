@@ -1,0 +1,79 @@
+/* ---------- DovahSlider ---------- */
+.dov-shell .dov-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 18px;
+  touch-action: none;
+  user-select: none;
+}
+
+.dov-shell .dov-slider__track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 7px,
+      rgba(0, 0, 0, 0.25) 7px,
+      rgba(0, 0, 0, 0.25) 8px
+    ),
+    rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--dov-line);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.dov-shell .dov-slider__range {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  background: linear-gradient(180deg, #f2f2f2, #cfcfcf 55%, #757575);
+  box-shadow: 0 0 8px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-slider__thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, #f2f2f2, var(--dov-accent) 55%, #666666);
+  border: 1px solid #5c5c5c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 5px rgba(0, 0, 0, 0.55);
+  outline: none;
+  cursor: grab;
+  transition: box-shadow 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-slider__thumb:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 4px var(--dov-accent-soft),
+    0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.dov-shell .dov-slider__thumb:active {
+  cursor: grabbing;
+}
+
+.dov-shell .dov-slider__thumb:focus-visible {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 0 0 2px var(--dov-accent),
+    0 0 12px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-slider:disabled .dov-slider__thumb {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dov-shell .dov-slider:disabled .dov-slider__range {
+  opacity: 0.5;
+}

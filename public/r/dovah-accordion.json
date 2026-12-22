@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-accordion",
+  "type": "registry:ui",
+  "description": "Collapsible journal sections.",
+  "dependencies": [
+    "@radix-ui/react-accordion"
+  ],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/accordion/index.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport \"./styles.css\";\n\nimport * as AccordionPrimitive from \"@radix-ui/react-accordion\";\nimport { forwardRef, type ComponentPropsWithoutRef, type ElementRef } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport const DovahAccordion = AccordionPrimitive.Root;\n\nexport const DovahAccordionItem = forwardRef<\n  ElementRef<typeof AccordionPrimitive.Item>,\n  ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>\n>(({ className, ...props }, ref) => (\n  <AccordionPrimitive.Item ref={ref} className={cn(\"dov-acc__item\", className)} {...props} />\n));\nDovahAccordionItem.displayName = \"DovahAccordionItem\";\n\nexport const DovahAccordionTrigger = forwardRef<\n  ElementRef<typeof AccordionPrimitive.Trigger>,\n  ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>\n>(({ className, children, ...props }, ref) => (\n  <AccordionPrimitive.Header className=\"dov-acc__header\">\n    <AccordionPrimitive.Trigger\n      ref={ref}\n      className={cn(\"dov-acc__trigger dov-caps dov-engrave\", className)}\n      {...props}\n    >\n      <span className=\"dov-acc__chevron dov-rune\" aria-hidden>▸</span>\n      {children}\n    </AccordionPrimitive.Trigger>\n  </AccordionPrimitive.Header>\n));\nDovahAccordionTrigger.displayName = \"DovahAccordionTrigger\";\n\nexport const DovahAccordionContent = forwardRef<\n  ElementRef<typeof AccordionPrimitive.Content>,\n  ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>\n>(({ className, children, ...props }, ref) => (\n  <AccordionPrimitive.Content ref={ref} className=\"dov-acc__content-wrap\" {...props}>\n    <div className={cn(\"dov-acc__content\", className)}>{children}</div>\n  </AccordionPrimitive.Content>\n));\nDovahAccordionContent.displayName = \"DovahAccordionContent\";\n\n/**\n * Collapsible journal sections.\n *\n *   <DovahAccordion type=\"single\" collapsible>\n *     <DovahAccordionItem value=\"tomes\">\n *       <DovahAccordionTrigger>Arcane Tomes</DovahAccordionTrigger>\n *       <DovahAccordionContent>…</DovahAccordionContent>\n *     </DovahAccordionItem>\n *   </DovahAccordion>\n */\nexport function DovahAccordionSection({\n  value,\n  title,\n  children,\n}: {\n  value: string;\n  title: string;\n  children: React.ReactNode;\n}) {\n  return (\n    <DovahAccordionItem value={value}>\n      <DovahAccordionTrigger>{title}</DovahAccordionTrigger>\n      <DovahAccordionContent>{children}</DovahAccordionContent>\n    </DovahAccordionItem>\n  );\n}"
+    },
+    {
+      "path": "dovah/accordion/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- DovahAccordion ---------- */\n.dov-shell .dov-acc__item {\n  border-bottom: 1px solid var(--dov-line-soft);\n}\n.dov-shell .dov-acc__item:first-child {\n  border-top: 1px solid var(--dov-line-soft);\n}\n\n.dov-shell .dov-acc__header {\n  margin: 0;\n}\n\n.dov-shell .dov-acc__trigger {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  width: 100%;\n  padding: 12px 8px;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--dov-ink-dim);\n  background: transparent;\n  border: none;\n  cursor: pointer;\n  text-align: left;\n  transition: color 140ms var(--dov-ease);\n}\n\n.dov-shell .dov-acc__trigger:hover {\n  color: var(--dov-accent);\n}\n\n.dov-shell .dov-acc__trigger[data-state=\"open\"] {\n  color: var(--dov-ink);\n}\n\n.dov-shell .dov-acc__chevron {\n  font-size: 10px;\n  color: var(--dov-accent);\n  transition: transform 180ms var(--dov-ease);\n}\n.dov-shell .dov-acc__trigger[data-state=\"open\"] .dov-acc__chevron {\n  transform: rotate(90deg);\n}\n\n.dov-shell .dov-acc__content-wrap {\n  overflow: hidden;\n}\n.dov-shell .dov-acc__content-wrap[data-state=\"open\"] {\n  animation: dov-rise 220ms var(--dov-ease);\n}\n\n.dov-shell .dov-acc__content {\n  padding: 2px 8px 14px;\n  font-size: 13.5px;\n  color: var(--dov-ink-dim);\n}"
+    }
+  ]
+}

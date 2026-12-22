@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "name": "dovah-calendar",
+  "type": "registry:ui",
+  "description": "Tamrielic calendar: formatTamrielDate() + <TamrielDate/>.",
+  "dependencies": [],
+  "registryDependencies": [
+    "dovah-base"
+  ],
+  "files": [
+    {
+      "path": "dovah/calendar/index.tsx",
+      "type": "registry:ui",
+      "content": "import \"./styles.css\";\nconst MONTHS = [\n  \"Morning Star\",\n  \"Sun's Dawn\",\n  \"First Seed\",\n  \"Rain's Hand\",\n  \"Second Seed\",\n  \"Mid Year\",\n  \"Sun's Height\",\n  \"Last Seed\",\n  \"Hearthfire\",\n  \"Frostfall\",\n  \"Sun's Dusk\",\n  \"Evening Star\",\n] as const;\n\nconst WEEKDAYS = [\n  \"Morndas\",\n  \"Tirdas\",\n  \"Middas\",\n  \"Turdas\",\n  \"Fredas\",\n  \"Loredas\",\n  \"Sundas\",\n] as const;\n\nfunction ordinal(n: number): string {\n  if (n % 100 >= 11 && n % 100 <= 13) return `${n}th`;\n  switch (n % 10) {\n    case 1:\n      return `${n}st`;\n    case 2:\n      return `${n}nd`;\n    case 3:\n      return `${n}rd`;\n    default:\n      return `${n}th`;\n  }\n}\n\nfunction pad2(n: number): string {\n  return String(n).padStart(2, \"0\");\n}\n\n/**\n * Format a Date as a Tamrielic journal line:\n *\n *   Tirdas, 7:44 AM, 19th of Last Seed, 4E 201\n */\nexport function formatTamrielDate(\n  date: Date,\n  era = 201\n): string {\n  const weekday = WEEKDAYS[(date.getDay() + 6) % 7]; // Monday-first → Morndas = Monday\n  const month = MONTHS[date.getMonth()];\n  const time = date.toLocaleTimeString(\"en-US\", {\n    hour: \"numeric\",\n    minute: \"2-digit\",\n    hour12: true,\n  });\n  return `${weekday}, ${time}, ${ordinal(date.getDate())} of ${month}, 4E ${era}`;\n}\n\n/** Tamrielic weekday short form, e.g. \"Tirdas\". */\nexport function tamrielWeekday(date: Date): string {\n  return WEEKDAYS[(date.getDay() + 6) % 7];\n}\n\n/** Tamrielic month name, e.g. \"Last Seed\". */\nexport function tamrielMonth(date: Date): string {\n  return MONTHS[date.getMonth()];\n}\n\n/** \"HH:MM\" 24h clock, e.g. \"04:04\" */\nexport function tamrielClock(date: Date, hour12 = false): string {\n  if (hour12) {\n    return date.toLocaleTimeString(\"en-US\", {\n      hour: \"numeric\",\n      minute: \"2-digit\",\n      hour12: true,\n    });\n  }\n  return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;\n}\n\n/**\n * Tamrielic calendar — format dates the way journals do.\n *\n *   <TamrielDate date={new Date()} />\n *   // Tirdas, 7:44 AM, 19th of Last Seed, 4E 201\n */\nexport function TamrielDate({ date, era = 201 }: { date: Date; era?: number }) {\n  return <time className=\"dov-date\" dateTime={date.toISOString()}>{formatTamrielDate(date, era)}</time>;\n}"
+    },
+    {
+      "path": "dovah/calendar/styles.css",
+      "type": "registry:style",
+      "content": "/* ---------- TamrielDate (calendar) ---------- */\n.dov-shell .dov-date {\n  font-family: var(--dov-font-cond), sans-serif;\n  font-size: 11px;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--dov-ink-dim);\n  white-space: nowrap;\n}"
+    }
+  ]
+}

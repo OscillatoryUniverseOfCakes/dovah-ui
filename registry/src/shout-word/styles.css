@@ -1,0 +1,85 @@
+/* ---------- DovahShoutWord ---------- */
+.dov-shell .dov-shout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dov-shell .dov-shout__word {
+  font-size: 30px;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  line-height: 1.1;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-shout__runes {
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--dov-accent);
+  text-shadow: 0 0 12px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-shout__meaning {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--dov-ink-faint);
+}
+
+/* sizes */
+.dov-shell .dov-shout--sm .dov-shout__word {
+  font-size: 20px;
+}
+.dov-shell .dov-shout--sm .dov-shout__runes {
+  font-size: 11px;
+}
+.dov-shell .dov-shout--lg .dov-shout__word {
+  font-size: 46px;
+}
+.dov-shell .dov-shout--lg .dov-shout__runes {
+  font-size: 19px;
+}
+
+/* tones */
+.dov-shell .dov-shout--frost .dov-shout__word {
+  color: var(--dov-ice);
+  text-shadow: 0 0 16px rgba(205, 212, 220, 0.45);
+}
+.dov-shell .dov-shout--frost .dov-shout__runes {
+  color: var(--dov-ice);
+  text-shadow: 0 0 10px rgba(205, 212, 220, 0.5);
+}
+
+.dov-shell .dov-shout--fire .dov-shout__word {
+  color: #cccccc;
+  text-shadow: 0 0 16px rgba(190, 150, 140, 0.45);
+}
+.dov-shell .dov-shout--fire .dov-shout__runes {
+  color: #cccccc;
+  text-shadow: 0 0 10px rgba(190, 150, 140, 0.5);
+}
+
+.dov-shell .dov-shout--shock .dov-shout__word {
+  color: #e2e6ec;
+  text-shadow: 0 0 16px rgba(180, 190, 202, 0.5);
+}
+.dov-shell .dov-shout--shock .dov-shout__runes {
+  color: #c8ced6;
+  text-shadow: 0 0 10px rgba(180, 190, 202, 0.55);
+}
+
+.dov-shell .dov-shout--gold .dov-shout__word {
+  color: var(--dov-accent);
+  text-shadow: 0 0 18px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-shout--void .dov-shout__word {
+  color: var(--dov-ink-dim);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+.dov-shell .dov-shout--void .dov-shout__runes {
+  color: var(--dov-ink-faint);
+}

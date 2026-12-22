@@ -1,0 +1,67 @@
+/* ---------- DovahBadge ---------- */
+.dov-shell .dov-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--dov-font-cond), sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 10px;
+  color: var(--dov-ink-dim);
+  background: var(--dov-panel-2);
+  border: 1px solid var(--dov-line);
+  clip-path: polygon(
+    5px 0,
+    100% 0,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    0 100%,
+    0 5px
+  );
+}
+
+.dov-shell .dov-badge--gold {
+  color: #e0e0e0;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.18 * var(--dov-window-alpha, 1))), rgba(255, 255, 255, calc(0.06 * var(--dov-window-alpha, 1))));
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+.dov-shell .dov-badge--steel {
+  color: var(--dov-ink);
+  border-color: var(--dov-line-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.05 * var(--dov-window-alpha, 1))), transparent);
+}
+
+.dov-shell .dov-badge--health {
+  color: #f0b3ae;
+  border-color: rgba(176, 58, 54, 0.6);
+  background: var(--dov-health-soft);
+}
+
+.dov-shell .dov-badge--magicka {
+  color: #b7ccf0;
+  border-color: rgba(53, 102, 196, 0.6);
+  background: var(--dov-magicka-soft);
+}
+
+.dov-shell .dov-badge--stamina {
+  color: #b4dcb9;
+  border-color: rgba(63, 148, 72, 0.6);
+  background: var(--dov-stamina-soft);
+}
+
+.dov-shell .dov-badge--muted {
+  color: var(--dov-ink-faint);
+  border-color: var(--dov-line);
+  background: transparent;
+}
+
+.dov-shell .dov-badge--outline {
+  color: var(--dov-ink-dim);
+  border-color: var(--dov-line-strong);
+  background: transparent;
+}

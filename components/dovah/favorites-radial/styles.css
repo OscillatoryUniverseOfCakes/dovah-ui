@@ -1,0 +1,110 @@
+/* ---------- DovahFavoritesRadial ---------- */
+.dov-shell .dov-fav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* center */
+.dov-shell .dov-fav__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: var(--dov-accent);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.1), transparent 55%),
+    var(--dov-panel-3);
+  border: 1px solid var(--dov-line-strong);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.6),
+    0 0 18px var(--dov-accent-glow),
+    0 6px 16px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 180ms var(--dov-ease);
+}
+.dov-shell .dov-fav__center:hover {
+  transform: scale(1.05);
+}
+
+.dov-shell .dov-fav__center-glyph {
+  font-size: 19px;
+  line-height: 1;
+  text-shadow: 0 0 10px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-fav__center-label {
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  color: var(--dov-ink-faint);
+}
+
+/* ring items */
+.dov-shell .dov-fav__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--dov-ink-dim);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 60%),
+    var(--dov-panel-2);
+  border: 1px solid var(--dov-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  opacity: 1;
+  transform-origin: center;
+  transition:
+    opacity 200ms var(--dov-ease),
+    border-color 160ms var(--dov-ease),
+    box-shadow 160ms var(--dov-ease),
+    transform 200ms var(--dov-ease) !important;
+}
+
+.dov-shell .dov-fav__item--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dov-shell .dov-fav__item:hover,
+.dov-shell .dov-fav__item--active {
+  color: var(--dov-accent);
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 14px var(--dov-accent-glow),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.dov-shell .dov-fav__glyph {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.dov-shell .dov-fav__hotkey {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+}
+
+.dov-shell .dov-fav__hotkey .dov-kbd {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  font-size: 9px;
+}

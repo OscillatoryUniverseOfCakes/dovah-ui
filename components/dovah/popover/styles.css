@@ -1,0 +1,15 @@
+/* ---------- DovahPopover ---------- */
+.dov-shell .dov-pop {
+  z-index: 60;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--dov-ink);
+  animation: dov-rise 160ms var(--dov-ease);
+}
+
+.dov-shell .dov-pop--sm {
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--dov-ink-dim);
+  max-width: 260px;
+}

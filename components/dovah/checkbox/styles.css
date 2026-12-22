@@ -1,0 +1,58 @@
+/* ---------- DovahCheckbox ---------- */
+.dov-shell .dov-check {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 60%),
+    rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--dov-line-strong);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition:
+    border-color 140ms var(--dov-ease),
+    box-shadow 140ms var(--dov-ease),
+    background-color 140ms var(--dov-ease);
+}
+
+.dov-shell .dov-check:hover {
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 0 8px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-check[data-state="checked"] {
+  background: var(--dov-accent-soft);
+  border-color: var(--dov-accent);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 8px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-check__mark {
+  display: flex;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--dov-accent);
+  text-shadow: 0 0 6px var(--dov-accent-glow);
+}
+
+.dov-shell .dov-check__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dov-shell .dov-check__row-label {
+  font-size: 13.5px;
+  color: var(--dov-ink);
+}

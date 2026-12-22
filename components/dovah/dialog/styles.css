@@ -1,0 +1,102 @@
+/* ---------- DovahDialog ---------- */
+.dov-shell .dov-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(3, 3, 3, 0.72);
+  backdrop-filter: blur(3px);
+  animation: dov-fade 200ms var(--dov-ease);
+}
+
+.dov-shell .dov-dialog {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 51;
+  width: min(520px, calc(100vw - 48px));
+  max-height: min(80vh, 640px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  animation: dov-rise 220ms var(--dov-ease);
+}
+
+.dov-shell .dov-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dov-ink-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    color 140ms var(--dov-ease),
+    border-color 140ms var(--dov-ease);
+}
+.dov-shell .dov-dialog__close:hover {
+  color: var(--dov-accent);
+  border-color: var(--dov-line);
+}
+
+.dov-shell .dov-dialog__header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px 44px 12px 18px;
+  border-bottom: 1px solid var(--dov-line-soft);
+  position: relative;
+}
+.dov-shell .dov-dialog__header::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--dov-line-strong) 20%, var(--dov-line-strong) 80%, transparent);
+  opacity: 0.3;
+}
+
+.dov-shell .dov-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-dialog__flourish {
+  color: var(--dov-accent);
+  font-size: 12px;
+}
+
+.dov-shell .dov-dialog__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dov-ink-dim);
+  font-style: italic;
+}
+
+.dov-shell .dov-dialog__body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: var(--dov-ink);
+}
+
+.dov-shell .dov-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--dov-line-soft);
+  background: rgba(0, 0, 0, calc(0.2 * var(--dov-window-alpha, 1)));
+}

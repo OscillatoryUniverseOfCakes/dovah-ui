@@ -1,0 +1,66 @@
+/* ---------- DovahLevelUp ---------- */
+.dov-shell .dov-level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+  animation: dov-fade 240ms var(--dov-ease);
+}
+
+/* rays */
+.dov-shell .dov-level__rays {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dov-shell .dov-level__ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 210px;
+  background: linear-gradient(180deg, transparent, var(--dov-accent-glow) 45%, var(--dov-accent) 50%, var(--dov-accent-glow) 55%, transparent);
+  transform: rotate(calc(var(--dov-ray) * 30deg));
+  transform-origin: 50% 50%;
+  animation: dov-rays 2.4s var(--dov-ease) infinite;
+  animation-delay: calc(var(--dov-ray) * 0.08s);
+  opacity: 0;
+}
+
+/* words */
+.dov-shell .dov-level__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  animation: dov-level-glow 2s ease-in-out infinite;
+}
+
+@keyframes dov-level-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 18px var(--dov-accent-glow), 0 0 40px var(--dov-accent-glow);
+  }
+  50% {
+    text-shadow: 0 0 30px var(--dov-accent-glow), 0 0 70px var(--dov-accent-glow);
+  }
+}
+
+.dov-shell .dov-level__words {
+  font-size: 44px;
+  letter-spacing: 0.3em;
+  color: var(--dov-accent);
+  text-indent: 0.3em;
+}
+
+.dov-shell .dov-level__flourish {
+  font-size: 17px;
+  color: var(--dov-accent);
+  animation: dov-pulse 1.6s ease-in-out infinite;
+}
