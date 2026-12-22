@@ -15,12 +15,12 @@
   overflow: visible;
 }
 
-/* strands tuck UNDER the knot svg (4px overlap) so the entry reads as one piece */
+/* strands tuck UNDER the knot svg (14px overlap = full knot entry) so the joint is continuous */
 .dov-shell .dov-separator__strands:first-of-type {
-  margin-right: -14px;
+  margin-right: -24px;
 }
 .dov-shell .dov-separator__strands:last-of-type {
-  margin-left: -14px;
+  margin-left: -24px;
 }
 
 /* Journal-Basic knot: potrace-vectorised from the game resource (incl. strand entry) */
