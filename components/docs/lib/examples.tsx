@@ -152,10 +152,12 @@ export const EXAMPLES: Record<string, CompExample> = {
           <span style={{ fontSize: 13, color: "var(--dov-ink-dim)" }}>A vertical rule between columns.</span>
           <DovahSeparator vertical />
         </div>
+        <DovahSeparator strandLength={80} />
       </div>
     ),
     code: `<DovahSeparator />
 <DovahSeparator entryLength={3} />
+<DovahSeparator strandLength={80} /> /* pinned strand run */
 <DovahSeparator vertical />`,
     stage: "stack",
   },
