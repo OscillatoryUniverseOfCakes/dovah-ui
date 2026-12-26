@@ -2,76 +2,15 @@
 .dov-shell .dov-separator {
   display: flex;
   align-items: center;
-  gap: 0;
   width: 100%;
 }
 
-/* two parallel strands entering the knot (38.333% / 61.333% of row height,
-   matching the knot's entry tails exactly — pixel-perfect flush joint) */
-.dov-shell .dov-separator__strands {
-  flex: 1 1 0;
+/* one painted SVG: knots at both ends + stretchable mid bars between them.
+   Height follows the row via aspect ratio (viewBox 590 tall), so the knot
+   geometry stays exact at any width. */
+.dov-shell .dov-separator__svg {
   display: block;
-  height: 22px;
-  min-width: 0;
-  overflow: visible;
-}
-
-/* 1px invisible tuck under the knot: at exact gap 0 the two antialiased edges
-   (strand edge + tail edge) sum to <100% coverage and render a dark hairline
-   seam. The knot is opaque and sits above in the DOM, so this 1px is fully
-   hidden under the tail — no visible overlap, but the seam disappears. */
-.dov-shell .dov-separator__strands:first-of-type {
-  margin-right: -1px;
-}
-.dov-shell .dov-separator__strands:last-of-type {
-  margin-left: -1px;
-}
-
-/* Journal-Basic knot: potrace-vectorised from the game resource (incl. strand entry) */
-.dov-shell .dov-separator__knot {
-  flex: 0 0 auto;
-  width: 34px;
-  height: 22px;
-  overflow: visible;
-}
-
-.dov-shell .dov-separator__knot g {
-  opacity: 1;
-}
-
-/* clean central gap between the mirrored knots (no glyph case) */
-.dov-shell .dov-separator__gap {
-  flex: 0 0 auto;
-  width: 52px;
-}
-
-.dov-shell .dov-separator__glyph {
-  color: var(--dov-accent);
-  font-size: 13px;
-  opacity: 0.9;
-  text-shadow: 0 0 10px var(--dov-accent-glow);
-}
-
-/* vertical */
-.dov-shell .dov-separator--vertical {
-  flex-direction: column;
-  gap: 10px;
-  width: auto;
-  height: 100%;
-}
-.dov-shell .dov-separator--vertical .dov-separator__line {
-  flex: 1;
-  width: 1px;
+  width: 100%;
   height: auto;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    var(--dov-line-strong) 35%,
-    var(--dov-line-strong) 65%,
-    transparent
-  );
-}
-.dov-shell .dov-separator--vertical .dov-separator__flourish {
-  color: var(--dov-accent);
-  font-size: 13px;
+  max-height: 100%;
 }

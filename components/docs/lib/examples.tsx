@@ -146,19 +146,15 @@ export const EXAMPLES: Record<string, CompExample> = {
     el: (
       <div style={{ display: "flex", flexDirection: "column", gap: 18, width: 400, maxWidth: "100%" }}>
         <DovahSeparator />
-        <DovahSeparator entryLength={3} />
-        <div style={{ display: "flex", gap: 18, height: 90 }}>
-          <DovahSeparator vertical />
-          <span style={{ fontSize: 13, color: "var(--dov-ink-dim)" }}>A vertical rule between columns.</span>
-          <DovahSeparator vertical />
+        <DovahSeparator midLength={240} />
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <DovahSeparator midLength={60} style={{ maxWidth: 360 }} />
         </div>
-        <DovahSeparator strandLength={80} />
       </div>
     ),
     code: `<DovahSeparator />
-<DovahSeparator entryLength={3} />
-<DovahSeparator strandLength={80} /> /* pinned strand run */
-<DovahSeparator vertical />`,
+<DovahSeparator midLength={240} /> /* stretched mid section */
+<DovahSeparator midLength={60} /> /* short mid section */`,
     stage: "stack",
   },
   kbd: {

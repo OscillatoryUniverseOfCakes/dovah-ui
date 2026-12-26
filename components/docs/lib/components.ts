@@ -87,8 +87,7 @@ export const PROPS: Record<string, DovProp[]> = {
     { name: "mono", type: "boolean", default: "false", desc: "Monospace text." },
   ],
   separator: [
-    { name: "glyph", type: "string", default: '"✦"', desc: "Center ornament." },
-    { name: "vertical", type: "boolean", default: "false", desc: "Vertical divider." },
+    { name: "midLength", type: "number", default: "100", desc: "Mid bar section length in viewBox units (100 = original tile)." },
   ],
   progress: [
     { name: "value", type: "number", default: "0", desc: "Progress 0..100." },

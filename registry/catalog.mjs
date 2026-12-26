@@ -46,7 +46,7 @@ export const catalog = [
   },
   {
     name: "separator",
-    description: "Hairline divider, optionally with a center ornament.",
+    description: "Ornate divider: knot terminals with stretchable mid bars.",
     deps: [],
     registryDeps: [],
   },
