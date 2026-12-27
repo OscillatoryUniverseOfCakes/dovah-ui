@@ -88,6 +88,9 @@ export const PROPS: Record<string, DovProp[]> = {
   ],
   separator: [
     { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', desc: "Height in type steps: sm = cap-height of text, md = text line, lg = cap-height of a 2em heading. Sized in em, tracks the font." },
+    { name: "variant", type: '"standard" | "inverted"', default: '"standard"', desc: '"standard" — knots at the outer edges, tails inward; "inverted" — two knots facing each other near the center, bars run outward to the edges.' },
+    { name: "flipped", type: "boolean", default: "false", desc: "Flip the ornament vertically — the bar bands swap top/bottom (uses the L2/R2 knot halves)." },
+    { name: "fade", type: "boolean", default: "false", desc: "Fade the bars out toward the outer edges (inverted variants) — the lines dissolve instead of ending at a hard cut." },
     { name: "midLength", type: "number", desc: "Compact mode: pins the mid bar run to this length (viewBox units, 100 = tile). Omit to stretch the separator to the parent width — grid col-span, w-full, flex row, block." },
   ],
   progress: [

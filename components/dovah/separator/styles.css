@@ -18,9 +18,9 @@
   height: var(--dov-sep-size);
 }
 
-/* bars: stretch between the knots by default. The SVG inside draws its
-   rects 4 units past the viewBox edge and is clamped 4px under each
-   knot (negative margins) to hide the antialiased seam. */
+/* bars: stretch by default. The SVG inside draws its rects 4 units
+   past the viewBox edge and is clamped 4px under each knot (negative
+   margins) to hide the antialiased seam. */
 .dov-shell .dov-separator__bars {
   flex: 1 1 0;
   min-width: 0;
@@ -30,6 +30,29 @@
   width: calc(100% + 8px);
   margin: 0 -4px;
   height: var(--dov-sep-size);
+}
+
+/* inverted composition: bars on the outer sides keep their stretch
+   role; the two knot halves sit flush in the center, facing each
+   other. */
+.dov-shell .dov-separator[data-variant="inverted"] .dov-separator__bars--left
+  svg {
+  margin-left: 0;
+}
+.dov-shell .dov-separator[data-variant="inverted"] .dov-separator__bars--right
+  svg {
+  margin-right: 0;
+}
+
+/* fade: the outer end of each bar run dissolves instead of ending at
+   a hard cut (inverted variants). */
+.dov-shell .dov-separator[data-fade] .dov-separator__bars--left svg {
+  mask-image: linear-gradient(to right, transparent 0%, black 38%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 38%);
+}
+.dov-shell .dov-separator[data-fade] .dov-separator__bars--right svg {
+  mask-image: linear-gradient(to left, transparent 0%, black 38%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 38%);
 }
 
 /* compact mode: midLength drives the bar run; the whole ornament is

@@ -144,51 +144,116 @@ export const EXAMPLES: Record<string, CompExample> = {
   },
   separator: {
     el: (
-      <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 560, maxWidth: "100%", margin: "0 auto" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: 18 }}>
-          <div className="dov-caps" style={{ gridColumn: "span 5 / auto", fontSize: 12, color: "var(--dov-ink-dim)", alignSelf: "center" }}>
-            Stretch — width from grid, <br />
-            height from size
-          </div>
-          <div style={{ gridColumn: "span 3 / auto" }}>
-            <DovahSeparator size="md" />
-          </div>
-          <div style={{ gridColumn: "span 4 / auto" }}>
-            <DovahSeparator size="lg" />
-          </div>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span className="dov-caps" style={{ fontSize: 19, whiteSpace: "nowrap" }}>Large — heading step</span>
-          <DovahSeparator size="lg" />
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span className="dov-caps" style={{ fontSize: 15, whiteSpace: "nowrap" }}>Normal — text step</span>
+      <div style={{ display: "flex", flexDirection: "column", gap: 26, width: 620, maxWidth: "100%" }}>
+        {/* 1 — the basic separator */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <span className="dov-caps" style={{ fontSize: 11, color: "var(--dov-ink-dim)" }}>
+            The basic separator — stretches to the parent width
+          </span>
           <DovahSeparator />
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span className="dov-caps" style={{ fontSize: 11, whiteSpace: "nowrap" }}>Small — caption step</span>
-          <DovahSeparator size="sm" />
+
+        {/* 2 — variants */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <span className="dov-caps" style={{ fontSize: 11, color: "var(--dov-ink-dim)" }}>
+            Variants — flipped, inverted, inverted + flipped, and fading
+          </span>
+          {(
+            [
+              ["Standard", <DovahSeparator key="s" />],
+              ["Flipped", <DovahSeparator key="f" flipped />],
+              ["Inverted", <DovahSeparator key="i" variant="inverted" />],
+              ["Inverted flipped", <DovahSeparator key="if" variant="inverted" flipped />],
+              ["Inverted fade", <DovahSeparator key="fd" variant="inverted" fade />],
+              ["Inverted flipped fade", <DovahSeparator key="iff" variant="inverted" flipped fade />],
+            ] as [string, ReactNode][]
+          ).map(([label, el]) => (
+            <div key={label} style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <span className="dov-caps" style={{ fontSize: 11, color: "var(--dov-ink-dim)", whiteSpace: "nowrap", minWidth: 138, textAlign: "right" }}>
+                {label}
+              </span>
+              <div style={{ display: "flex", flex: 1 }}>{el}</div>
+            </div>
+          ))}
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
-          <span className="dov-caps" style={{ fontSize: 12, color: "var(--dov-ink-dim)", whiteSpace: "nowrap" }}>Compact — midLength in units</span>
-          <DovahSeparator midLength={240} />
+
+        {/* 3 — length */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <span className="dov-caps" style={{ fontSize: 11, color: "var(--dov-ink-dim)" }}>
+            Length — compact runs and grid-inset widths
+          </span>
+          {[100, 240, 400].map((n) => (
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <span className="dov-caps" style={{ fontSize: 11, color: "var(--dov-ink-dim)", whiteSpace: "nowrap", minWidth: 138, textAlign: "right" }}>
+                midLength={n}
+              </span>
+              <div style={{ display: "flex", flex: 1 }}>
+                <DovahSeparator midLength={n} />
+              </div>
+            </div>
+          ))}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: 18 }}>
+            <span className="dov-caps" style={{ gridColumn: "1 / span 3", fontSize: 11, color: "var(--dov-ink-dim)", alignSelf: "center" }}>
+              col-start-3 / col-span-6 — inset from the grid
+            </span>
+            <div style={{ gridColumn: "3 / span 6" }}>
+              <DovahSeparator />
+            </div>
+          </div>
+        </div>
+
+        {/* 4 — sizes */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <span className="dov-caps" style={{ fontSize: 11, color: "var(--dov-ink-dim)" }}>
+            Size — type steps in em, tracked by the font
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <span className="dov-caps" style={{ fontSize: 19, whiteSpace: "nowrap" }}>Large — heading step</span>
+            <DovahSeparator size="lg" />
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <span className="dov-caps" style={{ fontSize: 15, whiteSpace: "nowrap" }}>Normal — text step</span>
+            <DovahSeparator />
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <span className="dov-caps" style={{ fontSize: 11, whiteSpace: "nowrap" }}>Small — caption step</span>
+            <DovahSeparator size="sm" />
+          </div>
         </div>
       </div>
     ),
-    code: `/* stretch: width comes from the layout (grid col-span, w-full,
-   flex row), not from the prop — size only sets the height */
+    code: `/* 1 — the basic separator: full parent width, md height */
+<DovahSeparator />
+
+/* 2 — variants */
+<DovahSeparator />
+<DovahSeparator flipped />
+<DovahSeparator variant="inverted" />
+<DovahSeparator variant="inverted" flipped />
+<DovahSeparator variant="inverted" fade />
+<DovahSeparator variant="inverted" flipped fade />
+
+/* 3 — length: compact runs (viewBox units, 100 = tile) */
+<DovahSeparator midLength={100} />
+<DovahSeparator midLength={240} />
+<DovahSeparator midLength={400} />
+
+/* …or let the parent grid set the width, with an inset.
+   Tailwind utilities: grid-cols-* builds the template, col-start-*
+   and col-span-* place the item — every class name maps to one CSS
+   property (see https://tailwindcss.com/docs/styling-with-utility-classes,
+   https://tailwindcss.com/docs/grid-template-columns,
+   https://tailwindcss.com/docs/grid-column). */
 <div className="grid grid-cols-12 gap-4">
-  <div className="col-span-4"><DovahSeparator /></div>
-  <div className="col-span-8"><DovahSeparator size="lg" /></div>
+  <div className="col-start-3 col-span-6">
+    <DovahSeparator />
+  </div>
 </div>
 
-/* sizes: sm = cap-height, md = text line, lg = heading step */
-<DovahSeparator size="lg" />
-<DovahSeparator />
-<DovahSeparator size="sm" />
-
-/* compact: midLength pins the bar run (viewBox units, 100 = tile) */
-<DovahSeparator midLength={240} />`,
+/* 4 — size: type steps in em, they track the font around them */
+<DovahSeparator size="lg" />  /* heading */
+<DovahSeparator />            /* text line */
+<DovahSeparator size="sm" />  /* caption */`,
     stage: "stack",
   },
   kbd: {

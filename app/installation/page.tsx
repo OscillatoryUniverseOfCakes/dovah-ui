@@ -119,6 +119,12 @@ export default function InstallationPage() {
         explicit length (e.g. <code>midLength</code>) only when you want the ornament sized by its
         own content instead.
       </p>
+      <p>
+        <code>DovahSeparator</code> also comes in variants: <code>flipped</code> turns the ornament
+        upside down, <code>variant="inverted"</code> moves the knots from the edges into the
+        center — two halves facing each other, bars running outward — and <code>fade</code> makes
+        the bars dissolve toward the outer edges instead of ending at a hard cut.
+      </p>
       <table>
         <thead>
           <tr>
