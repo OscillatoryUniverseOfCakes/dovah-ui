@@ -1,5 +1,5 @@
 import "./styles.css";
-import { type HTMLAttributes } from "react";
+import { type CSSProperties, type HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 export interface DovahSeparatorProps extends HTMLAttributes<HTMLDivElement> {
@@ -13,9 +13,11 @@ export interface DovahSeparatorProps extends HTMLAttributes<HTMLDivElement> {
    */
   size?: "sm" | "md" | "lg";
   /**
-   * Length of the straight Mid section, in viewBox units.
-   * 100 reproduces the original FULL tile exactly (1676+100 wide);
-   * larger values stretch the two bars between the fixed knots.
+   * Compact mode — set the straight mid-section to this length, in
+   * viewBox units (100 = the original FULL tile). When omitted, the
+   * separator stretches to the full available width of its parent
+   * (a grid cell with col-span-*, a flex row, a block), and its width
+   * is independent of `size` — size only controls the height.
    */
   midLength?: number;
 }
@@ -28,10 +30,17 @@ export interface DovahSeparatorProps extends HTMLAttributes<HTMLDivElement> {
  *  - left knot  = same 6 paths under matrix(1,0,0,-1,-101,691)  → x 0..838
  *  - mid bars   = rect7: x 838..938, two bands y 197..254 / 333..392
  *  - right knot = same 6 paths under rotate(180,938.5,345.5)    → x 938..1776
- * The knot tails (57/59 units thick) end exactly at the bar edges, so the
- * bars continue them flush — pixel-continuous at both seams (verified).
- * The right knot is shifted by (midLength − 100) so its tails stay glued
- * to the stretched bars.
+ * The knot tails (57/59 units thick) end exactly at the bar edges.
+ *
+ * The component is a flex row of three parts instead of one painted SVG:
+ * two fixed-ratio knot SVGs (838×590) and a stretchable bars section
+ * between them. That makes width and height independent axes:
+ *  - width  ← the parent (grid col-span / w-full / block width), or
+ *             `midLength` when compact mode is requested explicitly;
+ *  - height ← the `size` type step, in em.
+ * The bars SVG draws its rects 4 units wider than its viewBox and is
+ * clamped 4px under each knot (negative margins), which hides the
+ * antialiased seam — verified pixel-continuous on the original tile.
  */
 const KNOT_PATHS = [
   "m 101,101 h 189 l 285,241 -44.4931,38.01381 C 530.69594,381.09338 268,159 268,159 H 159 V 633 H 268 L 388.9807,531.28218 436.83156,568 290,691 H 101 Z",
@@ -42,55 +51,68 @@ const KNOT_PATHS = [
   "M 857.08798,298.97651 939,299 v 58.87978 L 922,358 Z",
 ] as const;
 
-const KNOT_W = 838;
-const BAR_W = 100;
-const BAR_TUCK = 3; // bars tuck this many units under each knot to hide the antialias seam
+const KNOT_H = 590;
 const BAR_Y1 = 197;
 const BAR_T1 = 57;
 const BAR_Y2 = 333;
 const BAR_T2 = 59;
-const H = 590;
+const BAR_OVERLAP = 4; // bars draw 4 units wider and clamp 4px under each knot
 
 export function DovahSeparator({
   className,
   size = "md",
-  midLength = BAR_W,
+  midLength,
+  style,
   ...props
 }: DovahSeparatorProps) {
-  const mid = Math.max(1, midLength);
-  const W = KNOT_W * 2 + mid;
-  const shift = mid - BAR_W;
+  const compact = midLength !== undefined;
   return (
     <div
       role="separator"
       data-size={size}
+      data-mid={compact ? "" : undefined}
       className={cn("dov-separator", className)}
+      style={
+        compact
+          ? ({ "--dov-sep-mid": Math.max(1, midLength), ...style } as CSSProperties)
+          : style
+      }
       {...props}
     >
       <svg
-        className="dov-separator__svg"
-        viewBox={`0 0 ${W} ${H}`}
+        className="dov-separator__knot"
+        viewBox={`0 0 838 ${KNOT_H}`}
         preserveAspectRatio="xMidYMid meet"
         aria-hidden
       >
-        <g fill="var(--dov-line-strong)">
-          {/* left knot: matrix copy, x 0..838 */}
-          <g transform="matrix(1,0,0,-1,-101,691)">
-            {KNOT_PATHS.map((d, i) => (
-              <path key={i} d={d} />
-            ))}
-          </g>
-          {/* mid bars — continue the knot tails exactly (same bands); they
-              tuck 3 units under each knot (drawn before the knots, so the
-              overlap is hidden and the antialiased seam disappears) */}
-          <path d={`m ${838 - BAR_TUCK},${BAR_Y1} v ${BAR_T1} h ${mid + 2 * BAR_TUCK} v -${BAR_T1} z`} />
-          <path d={`m ${838 - BAR_TUCK},${BAR_Y2} v ${BAR_T2} h ${mid + 2 * BAR_TUCK} v -${BAR_T2} z`} />
-          {/* right knot: rotated copy, pinned so its tails start at 838+mid */}
-          <g transform={`translate(${shift},0) rotate(180,938.5,345.5)`}>
-            {KNOT_PATHS.map((d, i) => (
-              <path key={i} d={d} />
-            ))}
-          </g>
+        <g transform="matrix(1,0,0,-1,-101,691)">
+          {KNOT_PATHS.map((d, i) => (
+            <path key={i} d={d} fill="var(--dov-line-strong)" />
+          ))}
+        </g>
+      </svg>
+      <div className="dov-separator__bars" aria-hidden>
+        <svg viewBox={`0 0 ${BAR_OVERLAP * 2 + 100} ${KNOT_H}`} preserveAspectRatio="none">
+          <path
+            d={`m ${-BAR_OVERLAP},${BAR_Y1} v ${BAR_T1} h ${100 + BAR_OVERLAP * 2} v -${BAR_T1} z`}
+            fill="var(--dov-line-strong)"
+          />
+          <path
+            d={`m ${-BAR_OVERLAP},${BAR_Y2} v ${BAR_T2} h ${100 + BAR_OVERLAP * 2} v -${BAR_T2} z`}
+            fill="var(--dov-line-strong)"
+          />
+        </svg>
+      </div>
+      <svg
+        className="dov-separator__knot"
+        viewBox={`0 0 838 ${KNOT_H}`}
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden
+      >
+        <g transform="rotate(180,469.5,345.5)">
+          {KNOT_PATHS.map((d, i) => (
+            <path key={i} d={d} fill="var(--dov-line-strong)" />
+          ))}
         </g>
       </svg>
     </div>

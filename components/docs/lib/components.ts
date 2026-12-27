@@ -88,7 +88,7 @@ export const PROPS: Record<string, DovProp[]> = {
   ],
   separator: [
     { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', desc: "Height in type steps: sm = cap-height of text, md = text line, lg = cap-height of a 2em heading. Sized in em, tracks the font." },
-    { name: "midLength", type: "number", default: "100", desc: "Mid bar section length in viewBox units (100 = original tile)." },
+    { name: "midLength", type: "number", desc: "Compact mode: pins the mid bar run to this length (viewBox units, 100 = tile). Omit to stretch the separator to the parent width — grid col-span, w-full, flex row, block." },
   ],
   progress: [
     { name: "value", type: "number", default: "0", desc: "Progress 0..100." },

@@ -1,19 +1,46 @@
 /* ---------- DovahSeparator ---------- */
 .dov-shell .dov-separator {
-  display: block;
+  display: flex;
+  align-items: center;
+  /* grow to the available space in a flex row; in a grid cell or a
+     block it fills the parent like any block-level element */
+  flex: 1 1 auto;
   /* size step, overridden per data-size below; default = text line */
   --dov-sep-size: var(--dov-step-md, 1em);
 }
 
-/* sized in em — the ornament tracks the surrounding font-size, so it
-   stays proportional to the text on every screen size. Width follows
-   the viewBox aspect ratio (knots are square-ish, the mid bars add
-   length via midLength), so the ornament scales as a unit without
-   distortion. */
-.dov-shell .dov-separator__svg {
+/* knots: fixed-ratio SVGs (838×590). Height comes from the type step,
+   width follows the aspect ratio — knot geometry never distorts. */
+.dov-shell .dov-separator__knot {
+  flex: 0 0 auto;
   display: block;
   width: auto;
   height: var(--dov-sep-size);
+}
+
+/* bars: stretch between the knots by default. The SVG inside draws its
+   rects 4 units past the viewBox edge and is clamped 4px under each
+   knot (negative margins) to hide the antialiased seam. */
+.dov-shell .dov-separator__bars {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.dov-shell .dov-separator__bars svg {
+  display: block;
+  width: calc(100% + 8px);
+  margin: 0 -4px;
+  height: var(--dov-sep-size);
+}
+
+/* compact mode: midLength drives the bar run; the whole ornament is
+   as wide as its content (knots + bars), independent of the parent. */
+.dov-shell .dov-separator[data-mid] {
+  width: fit-content;
+  flex: 0 1 auto;
+}
+.dov-shell .dov-separator[data-mid] .dov-separator__bars {
+  flex: 0 0 auto;
+  width: calc(var(--dov-sep-size) * var(--dov-sep-mid, 100) / 590);
 }
 
 .dov-shell .dov-separator[data-size="sm"] {

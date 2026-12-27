@@ -144,25 +144,51 @@ export const EXAMPLES: Record<string, CompExample> = {
   },
   separator: {
     el: (
-      <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 480, maxWidth: "100%", margin: "0 auto" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 560, maxWidth: "100%", margin: "0 auto" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: 18 }}>
+          <div className="dov-caps" style={{ gridColumn: "span 5 / auto", fontSize: 12, color: "var(--dov-ink-dim)", alignSelf: "center" }}>
+            Stretch — width from grid, <br />
+            height from size
+          </div>
+          <div style={{ gridColumn: "span 3 / auto" }}>
+            <DovahSeparator size="md" />
+          </div>
+          <div style={{ gridColumn: "span 4 / auto" }}>
+            <DovahSeparator size="lg" />
+          </div>
+        </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <span className="dov-caps" style={{ fontSize: 19, whiteSpace: "nowrap" }}>Large — heading step</span>
-          <DovahSeparator size="lg" midLength={220} />
+          <DovahSeparator size="lg" />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <span className="dov-caps" style={{ fontSize: 15, whiteSpace: "nowrap" }}>Normal — text step</span>
-          <DovahSeparator midLength={220} />
+          <DovahSeparator />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <span className="dov-caps" style={{ fontSize: 11, whiteSpace: "nowrap" }}>Small — caption step</span>
-          <DovahSeparator size="sm" midLength={220} />
+          <DovahSeparator size="sm" />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
+          <span className="dov-caps" style={{ fontSize: 12, color: "var(--dov-ink-dim)", whiteSpace: "nowrap" }}>Compact — midLength in units</span>
+          <DovahSeparator midLength={240} />
         </div>
       </div>
     ),
-    code: `<DovahSeparator size="lg" /> /* cap-height of a heading step */
-<DovahSeparator />               /* text line height (default) */
-<DovahSeparator size="sm" />     /* cap-height of the text */
-/* optional: <DovahSeparator midLength={220} /> — stretch the mid bars */`,
+    code: `/* stretch: width comes from the layout (grid col-span, w-full,
+   flex row), not from the prop — size only sets the height */
+<div className="grid grid-cols-12 gap-4">
+  <div className="col-span-4"><DovahSeparator /></div>
+  <div className="col-span-8"><DovahSeparator size="lg" /></div>
+</div>
+
+/* sizes: sm = cap-height, md = text line, lg = heading step */
+<DovahSeparator size="lg" />
+<DovahSeparator />
+<DovahSeparator size="sm" />
+
+/* compact: midLength pins the bar run (viewBox units, 100 = tile) */
+<DovahSeparator midLength={240} />`,
     stage: "stack",
   },
   kbd: {

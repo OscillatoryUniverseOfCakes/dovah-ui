@@ -112,6 +112,13 @@ export default function InstallationPage() {
         on every screen size. The shared type steps below are the default scale for ornamental
         rules (see <code>DovahSeparator size</code>); reuse them in your own components.
       </p>
+      <p>
+        Width is a separate axis: components like <code>DovahSeparator</code> stretch to their
+        parent (a <code>grid-cols</code>/<code>col-span</code> cell, <code>w-full</code>, a flex
+        row, any block), so the declared layout width never fights the type-step height. Pass an
+        explicit length (e.g. <code>midLength</code>) only when you want the ornament sized by its
+        own content instead.
+      </p>
       <table>
         <thead>
           <tr>
