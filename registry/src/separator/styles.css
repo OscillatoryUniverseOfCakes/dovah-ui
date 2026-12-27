@@ -33,8 +33,8 @@
 }
 
 /* inverted composition: bars on the outer sides keep their stretch
-   role; the two knot halves sit flush in the center, facing each
-   other. */
+   role; the two knot halves face each other across a central gap that
+   keeps the "left : gap : right" bar runs at 1:1:1 of the width. */
 .dov-shell .dov-separator[data-variant="inverted"] .dov-separator__bars--left
   svg {
   margin-left: 0;
@@ -43,16 +43,31 @@
   svg {
   margin-right: 0;
 }
+.dov-shell .dov-separator__gap {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* end caps (Divider_End_L1/_R1): close the bar bands at the outer edge
+   of a non-fading inverted separator. The cap paths sit in the same
+   590-unit grid as the bars, so the joint is a clean seam. */
+.dov-shell .dov-separator__end {
+  flex: 0 0 auto;
+  display: block;
+  width: auto;
+  height: var(--dov-sep-size);
+}
 
 /* fade: the outer end of each bar run dissolves instead of ending at
-   a hard cut (inverted variants). */
+   a hard cut (inverted variants). The ramp runs over most of the bar
+   so the edge never reads as a line end. */
 .dov-shell .dov-separator[data-fade] .dov-separator__bars--left svg {
-  mask-image: linear-gradient(to right, transparent 0%, black 38%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 38%);
+  mask-image: linear-gradient(to right, transparent 0%, black 70%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 70%);
 }
 .dov-shell .dov-separator[data-fade] .dov-separator__bars--right svg {
-  mask-image: linear-gradient(to left, transparent 0%, black 38%);
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 38%);
+  mask-image: linear-gradient(to left, transparent 0%, black 70%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 70%);
 }
 
 /* compact mode: midLength drives the bar run; the whole ornament is
@@ -62,6 +77,10 @@
   flex: 0 1 auto;
 }
 .dov-shell .dov-separator[data-mid] .dov-separator__bars {
+  flex: 0 0 auto;
+  width: calc(var(--dov-sep-size) * var(--dov-sep-mid, 100) / 590);
+}
+.dov-shell .dov-separator[data-mid] .dov-separator__gap {
   flex: 0 0 auto;
   width: calc(var(--dov-sep-size) * var(--dov-sep-mid, 100) / 590);
 }

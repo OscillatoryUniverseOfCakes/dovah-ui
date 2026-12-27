@@ -137,6 +137,31 @@ function BarsHalf({ side }: { side?: "left" | "right" }) {
   );
 }
 
+/**
+ * End caps (Divider_End_L1/_R1): a 100×195 bracket that closes the two
+ * bar bands at the outer edge of an inverted separator. The paths are
+ * shifted +197 units y so they live in the same 590-unit grid as the
+ * bars — the cap bands land exactly on the bar bands (197..254 /
+ * 333..392), making each joint a clean pixel seam.
+ */
+const END_CAPS = {
+  left: "m 0,197 v 57.00049 79 V 392 H 99.99902 V 333.00049 H 56.99951 V 254 H 99.99902 V 197 Z",
+  right: "m 99.99902,197 v 57.00049 79 V 392 H 0 V 333.00049 H 42.99951 V 254 H 0 V 197 Z",
+} as const;
+
+function EndCap({ side }: { side: "left" | "right" }) {
+  return (
+    <svg
+      className={cn("dov-separator__end", `dov-separator__end--${side}`)}
+      viewBox={`0 0 100 ${KNOT_H}`}
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden
+    >
+      <path d={END_CAPS[side]} fill="var(--dov-line-strong)" />
+    </svg>
+  );
+}
+
 export function DovahSeparator({
   className,
   size = "md",
@@ -185,10 +210,15 @@ export function DovahSeparator({
     >
       {inverted ? (
         <>
+          {!fadeActive && <EndCap side="left" />}
           <BarsHalf side="left" />
           <KnotHalf name={leftKnot} />
+          {/* gap keeps the "left : gap : right" bar runs at 1:1:1 of the
+              available width, like the original reference drawing */}
+          <div className="dov-separator__gap" aria-hidden />
           <KnotHalf name={rightKnot} />
           <BarsHalf side="right" />
+          {!fadeActive && <EndCap side="right" />}
         </>
       ) : (
         <>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { catalog } from "@/registry/catalog.mjs";
@@ -13,7 +13,10 @@ import { CopyButton } from "@/components/docs/copy-button";
 import { DovahButton } from "@/components/dovah/button";
 import { DovahSeparator } from "@/components/dovah/separator";
 
-const ALL: Record<string, { el: React.ReactNode; code?: string; note?: string; stage?: "stack" }> = {
+const ALL: Record<
+  string,
+  { el: React.ReactNode; code?: string; note?: string; stage?: "stack"; features?: { heading: string; el: React.ReactNode; code: string }[] }
+> = {
   ...EXAMPLES,
   ...Object.fromEntries(Object.entries(EXAMPLES_FORMS).map(([k, el]) => [k, { el }])),
   ...Object.fromEntries(Object.entries(EXAMPLES_HUD).map(([k, el]) => [k, { el }])),
@@ -24,6 +27,48 @@ export default function ComponentDocPage() {
     <Suspense fallback={null}>
       <ComponentDoc />
     </Suspense>
+  );
+}
+
+/** One feature example: a Live/Usage tab pair instead of two stacked blocks. */
+function FeatureBlock({ heading, el, code }: { heading: string; el: React.ReactNode; code: string }) {
+  const [tab, setTab] = useState<"live" | "usage">("live");
+  return (
+    <section className="docs-feature">
+      <h3>{heading}</h3>
+      <div className="docs-feature__tabs" role="tablist" aria-label={`${heading} — example tabs`}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "live"}
+          className={tab === "live" ? "is-on" : undefined}
+          onClick={() => setTab("live")}
+        >
+          Live
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "usage"}
+          className={tab === "usage" ? "is-on" : undefined}
+          onClick={() => setTab("usage")}
+        >
+          Usage
+        </button>
+      </div>
+      {tab === "live" ? (
+        <div className="comp-stage">
+          <div className="comp-stage__inner comp-stage__inner--stack">{el}</div>
+        </div>
+      ) : (
+        <div className="docs-code">
+          <pre>
+            <code>{code}</code>
+          </pre>
+          <CopyButton text={code} />
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -88,8 +133,15 @@ function ComponentDoc() {
         </>
       ) : null}
 
-      {/* live example */}
-      {ex ? (
+      {/* live example / per-feature tab pairs */}
+      {ex?.features ? (
+        <>
+          <h3>Examples</h3>
+          {ex.features.map((f) => (
+            <FeatureBlock key={f.heading} heading={f.heading} el={f.el} code={f.code} />
+          ))}
+        </>
+      ) : ex ? (
         <>
           <h3>Live example</h3>
           <div className={`comp-stage ${ex.stage === "stack" ? "" : ""}`}>
@@ -102,7 +154,7 @@ function ComponentDoc() {
       ) : null}
 
       {/* code */}
-      {code ? (
+      {!ex?.features && code ? (
         <>
           <h3>Usage</h3>
           <div className="docs-code">
