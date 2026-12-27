@@ -92,7 +92,7 @@ export function DovahSeparator({
         </g>
       </svg>
       <div className="dov-separator__bars" aria-hidden>
-        <svg viewBox={`0 0 ${BAR_OVERLAP * 2 + 100} ${KNOT_H}`} preserveAspectRatio="none">
+        <svg viewBox={`0 0 100 ${KNOT_H}`} preserveAspectRatio="none">
           <path
             d={`m ${-BAR_OVERLAP},${BAR_Y1} v ${BAR_T1} h ${100 + BAR_OVERLAP * 2} v -${BAR_T1} z`}
             fill="var(--dov-line-strong)"
