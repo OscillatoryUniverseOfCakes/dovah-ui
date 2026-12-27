@@ -105,6 +105,44 @@ export default function InstallationPage() {
       <pre><code>{VITE_CSS}</code></pre>
       <pre><code>{VITE_FONTS}</code></pre>
 
+      <h2>Sizing scale</h2>
+      <p>
+        Base does not ship a full spacing system — components scope their own sizes in{" "}
+        <code>em</code>, so they track the surrounding <code>font-size</code> and stay proportional
+        on every screen size. The shared type steps below are the default scale for ornamental
+        rules (see <code>DovahSeparator size</code>); reuse them in your own components.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Value</th>
+            <th>Meaning</th>
+            <th>At 15px text</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--dov-step-sm</code></td>
+            <td><code>0.7em</code></td>
+            <td>cap-height of the current text — a capital letter</td>
+            <td>10.5px</td>
+          </tr>
+          <tr>
+            <td><code>--dov-step-md</code></td>
+            <td><code>1em</code></td>
+            <td>text line height (default step)</td>
+            <td>15px</td>
+          </tr>
+          <tr>
+            <td><code>--dov-step-lg</code></td>
+            <td><code>1.4em</code></td>
+            <td>cap-height of a 2em-size heading (×2 step)</td>
+            <td>21px</td>
+          </tr>
+        </tbody>
+      </table>
+
       <h2>Manual installation</h2>
       <p>
         Prefer not to use the shadcn CLI? Copy the base files below into{" "}

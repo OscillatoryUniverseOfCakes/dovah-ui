@@ -506,7 +506,8 @@ body {
 }
 
 .hero__sep {
-  max-width: 420px;
+  /* em sizing: match the hero title step (58px), size="sm" = its cap-height */
+  font-size: 58px;
   margin: 46px auto 0;
 }
 

@@ -50,7 +50,7 @@ export default function HomePage() {
             <Link href="/installation">Installation</Link>
           </DovahButton>
         </div>
-        <DovahSeparator className="hero__sep" />
+        <DovahSeparator className="hero__sep" size="sm" />
         <div className="install-block" style={{ maxWidth: 560, margin: "26px auto 0", textAlign: "left" }}>
           <div className="docs-code__label">Quick start</div>
           <pre><code>pnpm dlx shadcn@latest add https://raw.githubusercontent.com/OscillatoryUniverseOfCakes/dovah-ui/main/public/r/dov-{"{name}"}.json</code></pre>

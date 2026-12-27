@@ -144,17 +144,25 @@ export const EXAMPLES: Record<string, CompExample> = {
   },
   separator: {
     el: (
-      <div style={{ display: "flex", flexDirection: "column", gap: 18, width: 400, maxWidth: "100%" }}>
-        <DovahSeparator />
-        <DovahSeparator midLength={240} />
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <DovahSeparator midLength={60} style={{ maxWidth: 360 }} />
+      <div style={{ display: "flex", flexDirection: "column", gap: 22, width: 480, maxWidth: "100%", margin: "0 auto" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span className="dov-caps" style={{ fontSize: 19, whiteSpace: "nowrap" }}>Large — heading step</span>
+          <DovahSeparator size="lg" midLength={220} />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span className="dov-caps" style={{ fontSize: 15, whiteSpace: "nowrap" }}>Normal — text step</span>
+          <DovahSeparator midLength={220} />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <span className="dov-caps" style={{ fontSize: 11, whiteSpace: "nowrap" }}>Small — caption step</span>
+          <DovahSeparator size="sm" midLength={220} />
         </div>
       </div>
     ),
-    code: `<DovahSeparator />
-<DovahSeparator midLength={240} /> /* stretched mid section */
-<DovahSeparator midLength={60} /> /* short mid section */`,
+    code: `<DovahSeparator size="lg" /> /* cap-height of a heading step */
+<DovahSeparator />               /* text line height (default) */
+<DovahSeparator size="sm" />     /* cap-height of the text */
+/* optional: <DovahSeparator midLength={220} /> — stretch the mid bars */`,
     stage: "stack",
   },
   kbd: {

@@ -87,6 +87,7 @@ export const PROPS: Record<string, DovProp[]> = {
     { name: "mono", type: "boolean", default: "false", desc: "Monospace text." },
   ],
   separator: [
+    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', desc: "Height in type steps: sm = cap-height of text, md = text line, lg = cap-height of a 2em heading. Sized in em, tracks the font." },
     { name: "midLength", type: "number", default: "100", desc: "Mid bar section length in viewBox units (100 = original tile)." },
   ],
   progress: [

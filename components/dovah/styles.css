@@ -39,6 +39,17 @@
   --dov-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dov-font-mono: var(--dov-font-cond);
 
+  /* ---------- sizing scale (type steps) ----------
+     Heights for rules and ornaments, in em — they track the
+     surrounding font-size, so the same token stays proportional
+     on every screen size. Steps:
+       sm  0.7em   cap-height of the current text (a capital letter)
+       md  1em     text line height (default)
+       lg  1.4em   cap-height of a 2em-size heading (x2 step) */
+  --dov-step-sm: 0.7em;
+  --dov-step-md: 1em;
+  --dov-step-lg: 1.4em;
+
   color-scheme: dark;
   background-color: var(--dov-bg);
   color: var(--dov-ink);

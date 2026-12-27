@@ -4,6 +4,15 @@ import { cn } from "@/lib/utils";
 
 export interface DovahSeparatorProps extends HTMLAttributes<HTMLDivElement> {
   /**
+   * Height of the ornament, in type steps:
+   *   "sm" — cap-height of the surrounding text (a capital letter),
+   *   "md" — text line height (default),
+   *   "lg" — cap-height of a 2em-size heading.
+   * The svg is sized in em, so it stays proportional to the text
+   * at any font-size and screen size.
+   */
+  size?: "sm" | "md" | "lg";
+  /**
    * Length of the straight Mid section, in viewBox units.
    * 100 reproduces the original FULL tile exactly (1676+100 wide);
    * larger values stretch the two bars between the fixed knots.
@@ -44,6 +53,7 @@ const H = 590;
 
 export function DovahSeparator({
   className,
+  size = "md",
   midLength = BAR_W,
   ...props
 }: DovahSeparatorProps) {
@@ -53,6 +63,7 @@ export function DovahSeparator({
   return (
     <div
       role="separator"
+      data-size={size}
       className={cn("dov-separator", className)}
       {...props}
     >

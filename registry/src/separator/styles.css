@@ -1,16 +1,27 @@
 /* ---------- DovahSeparator ---------- */
 .dov-shell .dov-separator {
-  display: flex;
-  align-items: center;
-  width: 100%;
+  display: block;
+  /* size step, overridden per data-size below; default = text line */
+  --dov-sep-size: var(--dov-step-md, 1em);
 }
 
-/* one painted SVG: knots at both ends + stretchable mid bars between them.
-   Height follows the row via aspect ratio (viewBox 590 tall), so the knot
-   geometry stays exact at any width. */
+/* sized in em — the ornament tracks the surrounding font-size, so it
+   stays proportional to the text on every screen size. Width follows
+   the viewBox aspect ratio (knots are square-ish, the mid bars add
+   length via midLength), so the ornament scales as a unit without
+   distortion. */
 .dov-shell .dov-separator__svg {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 100%;
+  width: auto;
+  height: var(--dov-sep-size);
+}
+
+.dov-shell .dov-separator[data-size="sm"] {
+  --dov-sep-size: var(--dov-step-sm, 0.7em);
+}
+.dov-shell .dov-separator[data-size="md"] {
+  --dov-sep-size: var(--dov-step-md, 1em);
+}
+.dov-shell .dov-separator[data-size="lg"] {
+  --dov-sep-size: var(--dov-step-lg, 1.4em);
 }
