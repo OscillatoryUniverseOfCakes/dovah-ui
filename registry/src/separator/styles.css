@@ -34,7 +34,10 @@
 
 /* inverted composition: bars on the outer sides keep their stretch
    role; the two knot halves face each other across a central gap that
-   keeps the "left : gap : right" bar runs at 1:1:1 of the width. */
+   keeps the "left : gap : right" runs at 1:1:1 of the width. The
+   left/right run counts its knot half (knot + bar), so the gap takes
+   a full third and the bars split the rest — a bar run is one third
+   minus one knot, i.e. knot + bar == gap. */
 .dov-shell .dov-separator[data-variant="inverted"] .dov-separator__bars--left
   svg {
   margin-left: 0;
@@ -43,9 +46,8 @@
   svg {
   margin-right: 0;
 }
-.dov-shell .dov-separator__gap {
-  flex: 1 1 0;
-  min-width: 0;
+.dov-shell .dov-separator[data-variant="inverted"] .dov-separator__gap {
+  flex: 0 0 33.3333%;
 }
 
 /* end caps (Divider_End_L1/_R1): close the bar bands at the outer edge
